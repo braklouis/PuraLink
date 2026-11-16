@@ -25,4 +25,29 @@ final class RotationTests: XCTestCase {
 
         XCUIDevice.shared.orientation = .portrait
     }
+
+    func testScrolledLayout() throws {
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "-demoLink",
+            "https://www.bilibili.com/video/BV1xx411c7mD?p=1&buvid=DEMO-DEVICE-ID&mid=DEMO-ACCOUNT-ID&share_source=QQ&timestamp=1700000000&up_id=123456"
+        ]
+        app.launch()
+
+        XCTAssertTrue(app.navigationBars.firstMatch.waitForExistence(timeout: 10))
+
+        app.swipeUp()
+        Thread.sleep(forTimeInterval: 0.8)
+        let first = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        first.name = "scrolled-1"
+        first.lifetime = .keepAlways
+        add(first)
+
+        app.swipeUp()
+        Thread.sleep(forTimeInterval: 0.8)
+        let second = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
+        second.name = "scrolled-2"
+        second.lifetime = .keepAlways
+        add(second)
+    }
 }

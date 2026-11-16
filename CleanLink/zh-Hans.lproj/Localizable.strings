@@ -13,6 +13,7 @@
 "summary.categories" = "类信息";
 "summary.generic" = "通用规则";
 "summary.removedCount" = "已移除 %ld 个参数";
+"summary.keptCount" = "保留 %ld";
 "summary.allKeptBody" = "这条链接里的已知追踪参数仍然保留。想得到更干净的链接，可以在下方移除。";
 "summary.noneBody" = "这条链接没有命中内置规则中的追踪参数。";
 "summary.separator" = "、";

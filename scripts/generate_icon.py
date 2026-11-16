@@ -16,8 +16,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "CleanLink" / "Assets.xcassets" / "AppIcon.appiconset"
 
 VARIANTS = [
-    ("AppIcon.png", "#FFFFFF", "#1E5B4A"),
-    ("AppIcon-Dark.png", "#0E0E0E", "#7FD1B0"),
+    ("AppIcon.png", "#FFFFFF", "#C2410C"),
+    ("AppIcon-Dark.png", "#0E0E0E", "#FF9E6B"),
     ("AppIcon-Tinted.png", "#000000", "#F2F2F2"),
 ]
 

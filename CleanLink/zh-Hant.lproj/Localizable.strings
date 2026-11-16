@@ -13,6 +13,7 @@
 "summary.categories" = "類資訊";
 "summary.generic" = "通用規則";
 "summary.removedCount" = "已移除 %ld 個參數";
+"summary.keptCount" = "保留 %ld";
 "summary.allKeptBody" = "這條連結裡的已知追蹤參數仍然保留。想得到更乾淨的連結，可以在下方移除。";
 "summary.noneBody" = "這條連結沒有命中內建規則中的追蹤參數。";
 "summary.separator" = "、";

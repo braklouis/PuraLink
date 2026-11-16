@@ -13,6 +13,7 @@
 "summary.categories" = "categories";
 "summary.generic" = "General rules";
 "summary.removedCount" = "%ld parameter(s) removed";
+"summary.keptCount" = "%ld kept";
 "summary.allKeptBody" = "The link's known tracking parameters are still included. Remove them below if you want a cleaner link.";
 "summary.noneBody" = "This link has no parameters that match the built-in tracking rules.";
 "summary.separator" = ", ";
