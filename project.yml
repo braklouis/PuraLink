@@ -43,10 +43,21 @@ targets:
     settings:
       base:
         GENERATE_INFOPLIST_FILE: YES
+  CleanLinkUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [CleanLinkUITests]
+    dependencies:
+      - target: CleanLink
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.zhuziming.cleanlink.uitests
+        TEST_TARGET_NAME: CleanLink
 schemes:
   CleanLink:
     build:
       targets:
         CleanLink: all
     test:
-      targets: [CleanLinkTests]
+      targets: [CleanLinkTests, CleanLinkUITests]

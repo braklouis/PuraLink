@@ -50,6 +50,17 @@
                ReferencedContainer = "container:CleanLink.xcodeproj">
             </BuildableReference>
          </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "C9C1FE0AB03BE8FC3C47AC38"
+               BuildableName = "CleanLinkUITests.xctest"
+               BlueprintName = "CleanLinkUITests"
+               ReferencedContainer = "container:CleanLink.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
       </Testables>
       <CommandLineArguments>
       </CommandLineArguments>
