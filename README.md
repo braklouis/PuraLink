@@ -41,7 +41,7 @@ xcodebuild -project CleanLink.xcodeproj -scheme CleanLink \
 
 ## 图标
 
-图标包含浅色、深色和 tinted 三种变体，适配 iPhone 的图标外观；界面支持横竖屏和常规宽度布局，折叠/展开两种形态都能用。
+图标包含浅色、深色和 tinted 三种变体，适配 iPhone 的图标外观；界面用自适应布局，支持横竖屏，折叠/展开按宽度自动调整。
 
 ```bash
 python3 scripts/generate_icon.py
