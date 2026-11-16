@@ -41,6 +41,10 @@
 "empty.description" = "净链会找出分享链接里的追踪参数，说明它们能反查到什么，并在复制前移除。";
 "empty.action" = "用示例链接试试";
 
+"rules.behavior.header" = "行为";
+"rules.behavior.autoClean" = "打开时自动清理剪贴板";
+"rules.behavior.autoCleanFooter" = "开启后，打开 App 会读取剪贴板、清理链接并复制清理后的链接。iOS 首次会询问是否允许粘贴。";
+
 "rules.principle.header" = "判定原则";
 "rules.principle.onlyKnown" = "只移除已知的追踪参数。不认识的参数默认保留，避免链接打不开。";
 "rules.principle.local" = "所有解析在本机完成，App 不联网、不保存链接。";

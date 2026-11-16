@@ -41,6 +41,10 @@
 "empty.description" = "Clean Link finds tracking parameters in share links, shows what they reveal, and removes them before you copy.";
 "empty.action" = "Try a sample link";
 
+"rules.behavior.header" = "Behavior";
+"rules.behavior.autoClean" = "Clean clipboard on open";
+"rules.behavior.autoCleanFooter" = "When on, opening the app reads the clipboard, cleans the link, and copies the cleaned link. iOS asks for paste permission the first time.";
+
 "rules.principle.header" = "Principles";
 "rules.principle.onlyKnown" = "Only known tracking parameters are removed. Unrecognized parameters are kept so the link still opens.";
 "rules.principle.local" = "Everything is parsed on this device. The app does not use the network or store links.";

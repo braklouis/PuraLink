@@ -41,6 +41,10 @@
 "empty.description" = "淨鏈會找出分享連結裡的追蹤參數，說明它們能反查到什麼，並在複製前移除。";
 "empty.action" = "用示例連結試試";
 
+"rules.behavior.header" = "行為";
+"rules.behavior.autoClean" = "開啟時自動清理剪貼簿";
+"rules.behavior.autoCleanFooter" = "開啟後，打開 App 會讀取剪貼簿、清理連結並複製清理後的連結。iOS 首次會詢問是否允許貼上。";
+
 "rules.principle.header" = "判定原則";
 "rules.principle.onlyKnown" = "只移除已知的追蹤參數。不認識的參數預設保留，避免連結打不開。";
 "rules.principle.local" = "所有解析都在本機完成，App 不連網、不儲存連結。";

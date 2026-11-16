@@ -10,42 +10,24 @@ struct RootView: View {
     @State private var toggleCount = 0
     @State private var showRules = false
     @FocusState private var inputFocused: Bool
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(\.scenePhase) private var scenePhase
+    @AppStorage("autoCleanClipboard") private var autoCleanClipboard = true
+    @State private var shakeTrigger = 0
+    @State private var lastPasteboardChangeCount = -1
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(spacing: 18) {
-                    VStack(spacing: 6) {
-                        inputCard
-
-                        Text(L10n.text("input.footer"))
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .padding(.horizontal, 4)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-
-                    if let analysis {
-                        summaryCard(analysis)
-                        cleanCard(analysis)
-
-                        if !currentGroups.isEmpty {
-                            revealsCard
-                        }
-
-                        if !analysis.params.isEmpty {
-                            paramsCard(analysis)
-                        }
-                    } else {
-                        emptyCard
-                    }
+            // iPhone Duo: follow size classes, not orientation. On the regular-width
+            // inner display, split input/summary and results into two panes;
+            // ArrangementView keeps the divider on the fold when partially folded.
+            Group {
+                if #available(iOS 27.1, *), usesWideLayout {
+                    wideContent
+                } else {
+                    compactContent
                 }
-                .padding(.horizontal, 16)
-                .padding(.top, 8)
-                .padding(.bottom, 32)
             }
-            .scrollDismissesKeyboard(.interactively)
             .background(Color(.systemGroupedBackground))
             .navigationTitle(L10n.text("app.title"))
             .toolbar {
@@ -60,13 +42,120 @@ struct RootView: View {
             }
             .sheet(isPresented: $showRules) {
                 RulesView()
+                    .presentationDetents([.medium, .large])
+                    .presentationDragIndicator(.visible)
+                    .presentationCornerRadius(28)
             }
             .onChange(of: input) { _, newValue in
                 refresh(newValue)
             }
-            .onAppear(perform: applyDemoIfNeeded)
+            .onAppear {
+                applyDemoIfNeeded()
+                readClipboardIfNeeded()
+            }
+            .onChange(of: scenePhase) { _, newPhase in
+                if newPhase == .active {
+                    readClipboardIfNeeded()
+                }
+            }
             .sensoryFeedback(.success, trigger: copyCount)
             .sensoryFeedback(.selection, trigger: toggleCount)
+            .sensoryFeedback(.error, trigger: shakeTrigger)
+        }
+    }
+
+    private var usesWideLayout: Bool {
+        horizontalSizeClass == .regular && analysis != nil
+    }
+
+    private var compactContent: some View {
+        ScrollView {
+            VStack(spacing: 18) {
+                inputBlock
+
+                if let analysis {
+                    summaryCard(analysis)
+                    cleanCard(analysis)
+
+                    if !currentGroups.isEmpty {
+                        revealsCard
+                    }
+
+                    if !analysis.params.isEmpty {
+                        paramsCard(analysis)
+                    }
+                } else {
+                    emptyCard
+                }
+            }
+            .frame(maxWidth: 640)
+            .frame(maxWidth: .infinity)
+            .padding(.horizontal, 16)
+            .padding(.top, 8)
+            .padding(.bottom, 32)
+            .animation(.spring(response: 0.5, dampingFraction: 0.9), value: analysis?.original)
+            .animation(.snappy(duration: 0.3), value: removed)
+        }
+        .scrollDismissesKeyboard(.interactively)
+    }
+
+    @available(iOS 27.1, *)
+    private var wideContent: some View {
+        ArrangementView {
+            ScrollView {
+                VStack(spacing: 18) {
+                    inputBlock
+
+                    if let analysis {
+                        summaryCard(analysis)
+                    }
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, 8)
+                .padding(.bottom, 32)
+                .animation(.spring(response: 0.5, dampingFraction: 0.9), value: analysis?.original)
+                .animation(.snappy(duration: 0.3), value: removed)
+            }
+            .scrollDismissesKeyboard(.interactively)
+            .splitArrangementLayoutRatio(0.42)
+        } secondary: {
+            ScrollView {
+                VStack(spacing: 18) {
+                    if let analysis {
+                        cleanCard(analysis)
+
+                        if !currentGroups.isEmpty {
+                            revealsCard
+                        }
+
+                        if !analysis.params.isEmpty {
+                            paramsCard(analysis)
+                        }
+                    }
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, 8)
+                .padding(.bottom, 32)
+                .animation(.spring(response: 0.5, dampingFraction: 0.9), value: analysis?.original)
+                .animation(.snappy(duration: 0.3), value: removed)
+            }
+            .scrollDismissesKeyboard(.interactively)
+        }
+        .arrangementViewStyle(.split.axes([.horizontal, .vertical]))
+    }
+
+    private var inputBlock: some View {
+        VStack(spacing: 6) {
+            inputCard
+                .modifier(ShakeEffect(animatableData: CGFloat(shakeTrigger)))
+                .animation(.linear(duration: 0.4), value: shakeTrigger)
+
+            Text(L10n.text("input.footer"))
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 4)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -80,7 +169,7 @@ struct RootView: View {
     }
 
     private var inputCard: some View {
-        Card {
+        GlassCard {
             VStack(alignment: .leading, spacing: 12) {
                 HStack(alignment: .top, spacing: 10) {
                     Image(systemName: "link")
@@ -120,6 +209,9 @@ struct RootView: View {
                         guard let text = strings.first, !text.isEmpty else { return }
                         input = text
                         inputFocused = false
+                        if LinkAnalyzer.extractURL(from: text) == nil {
+                            shakeTrigger += 1
+                        }
                     }
                     .labelStyle(.titleAndIcon)
                     .buttonBorderShape(.roundedRectangle(radius: 10))
@@ -158,7 +250,13 @@ struct RootView: View {
                             Text("\(currentGroups.count)")
                                 .font(.system(size: 52, weight: .semibold, design: .rounded))
                                 .monospacedDigit()
-                                .foregroundStyle(Color.accentColor)
+                                .foregroundStyle(
+                                    LinearGradient(
+                                        colors: [Color.brand, Color.brandBright],
+                                        startPoint: .topLeading,
+                                        endPoint: .bottomTrailing
+                                    )
+                                )
                                 .contentTransition(.numericText())
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.7)
@@ -220,7 +318,13 @@ struct RootView: View {
                         .fill(Color(.tertiarySystemFill))
 
                     RoundedRectangle(cornerRadius: 3, style: .continuous)
-                        .fill(Color.accentColor)
+                        .fill(
+                            LinearGradient(
+                                colors: [Color.brand, Color.brandBright],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            )
+                        )
                         .frame(width: max(0, proxy.size.width * ratio))
                 }
             }
@@ -234,6 +338,7 @@ struct RootView: View {
             .font(.caption)
             .foregroundStyle(.secondary)
         }
+        .animation(.spring(response: 0.4, dampingFraction: 0.85), value: removed.count)
     }
 
     private func cleanCard(_ analysis: LinkAnalysis) -> some View {
@@ -247,6 +352,7 @@ struct RootView: View {
         return Card {
             VStack(alignment: .leading, spacing: 14) {
                 cardHeader(L10n.text("clean.header"))
+                    .accessibilityIdentifier("cleanHeader")
 
                 Text(cleaned)
                     .font(.footnote.monospaced())
@@ -279,21 +385,22 @@ struct RootView: View {
                             copied ? L10n.text("clean.copied") : L10n.text("clean.copy"),
                             systemImage: copied ? "checkmark" : "doc.on.doc"
                         )
+                        .font(.headline)
                         .frame(maxWidth: .infinity)
+                        .padding(.vertical, 14)
+                        .contentTransition(.symbolEffect(.replace))
                     }
-                    .buttonStyle(.borderedProminent)
-                    .tint(Color.brand)
-                    .buttonBorderShape(.roundedRectangle(radius: 12))
-                    .controlSize(.large)
+                    .buttonStyle(GradientButtonStyle())
 
                     ShareLink(item: cleaned) {
                         Label(L10n.text("clean.share"), systemImage: "square.and.arrow.up")
+                            .font(.headline)
                             .frame(maxWidth: .infinity)
+                            .padding(.vertical, 14)
                     }
-                    .buttonStyle(.bordered)
-                    .buttonBorderShape(.roundedRectangle(radius: 12))
-                    .controlSize(.large)
+                    .buttonStyle(GlassSecondaryButtonStyle())
                 }
+                .animation(.snappy(duration: 0.25), value: copied)
 
                 Text(L10n.text("clean.footer"))
                     .font(.footnote)
@@ -360,7 +467,14 @@ struct RootView: View {
                     .foregroundStyle(Color.accentColor)
                     .frame(width: 64, height: 64)
                     .background(
-                        Color.accentColor.opacity(0.12),
+                        LinearGradient(
+                            colors: [
+                                Color.accentColor.opacity(0.18),
+                                Color.accentColor.opacity(0.04)
+                            ],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        ),
                         in: RoundedRectangle(cornerRadius: 18, style: .continuous)
                     )
 
@@ -375,14 +489,16 @@ struct RootView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
-                Button(L10n.text("empty.action")) {
+                Button {
                     input = LinkAnalyzer.sample
                     inputFocused = false
+                } label: {
+                    Text(L10n.text("empty.action"))
+                        .font(.headline)
+                        .padding(.horizontal, 24)
+                        .padding(.vertical, 14)
                 }
-                .buttonStyle(.borderedProminent)
-                .tint(Color.brand)
-                .buttonBorderShape(.roundedRectangle(radius: 12))
-                .controlSize(.large)
+                .buttonStyle(GradientButtonStyle())
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 28)
@@ -416,11 +532,13 @@ struct RootView: View {
         return L10n.format("summary.kinds", kinds)
     }
 
-    private func refresh(_ text: String) {
+    @discardableResult
+    private func refresh(_ text: String) -> LinkAnalysis? {
         let newAnalysis = LinkAnalyzer.analyze(text)
         analysis = newAnalysis
         removed = newAnalysis?.defaultRemoved ?? []
         copied = false
+        return newAnalysis
     }
 
     private func toggle(_ id: Int) {
@@ -455,6 +573,39 @@ struct RootView: View {
         refresh(demo)
         #endif
     }
+
+    private func readClipboardIfNeeded() {
+        guard ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else { return }
+        guard autoCleanClipboard else { return }
+        guard !UserDefaults.standard.bool(forKey: "disableAutoPaste") else { return }
+        guard !showRules, !inputFocused else { return }
+        guard UserDefaults.standard.string(forKey: "demoLink") == nil else { return }
+
+        #if DEBUG
+        if let injected = UserDefaults.standard.string(forKey: "clipboardText"), !injected.isEmpty {
+            processClipboardText(injected, clipboardText: injected)
+            return
+        }
+        #endif
+
+        let pasteboard = UIPasteboard.general
+        let changeCount = pasteboard.changeCount
+        guard changeCount != lastPasteboardChangeCount else { return }
+        lastPasteboardChangeCount = changeCount
+        guard let text = pasteboard.string, !text.isEmpty else { return }
+        processClipboardText(text, clipboardText: text)
+    }
+
+    private func processClipboardText(_ text: String, clipboardText: String) {
+        guard let extracted = LinkAnalyzer.extractURL(from: text) else { return }
+        input = extracted
+        inputFocused = false
+        guard let newAnalysis = refresh(extracted) else { return }
+        let cleaned = newAnalysis.cleanedURL(removing: newAnalysis.defaultRemoved)
+        if clipboardText != cleaned {
+            copy(cleaned)
+        }
+    }
 }
 
 private struct Card<Content: View>: View {
@@ -476,6 +627,83 @@ private struct Card<Content: View>: View {
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
                     .strokeBorder(Color(.separator).opacity(0.45), lineWidth: 0.5)
             }
+    }
+}
+
+private struct GlassCard<Content: View>: View {
+    private let content: Content
+
+    init(@ViewBuilder content: () -> Content) {
+        self.content = content()
+    }
+
+    @ViewBuilder
+    var body: some View {
+        if #available(iOS 26.0, *) {
+            content
+                .padding(16)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+        } else {
+            Card { content }
+        }
+    }
+}
+
+private struct GradientButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .foregroundStyle(.white)
+            .background(
+                LinearGradient(
+                    colors: [Color.brand, Color.brandBright],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                ),
+                in: RoundedRectangle(cornerRadius: 14, style: .continuous)
+            )
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .animation(.snappy(duration: 0.18), value: configuration.isPressed)
+            .shadow(color: Color.brand.opacity(0.18), radius: 8, y: 3)
+    }
+}
+
+private struct GlassSecondaryButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        Group {
+            if #available(iOS 26.0, *) {
+                configuration.label
+                    .foregroundStyle(.primary)
+                    .glassEffect(
+                        .regular.interactive(),
+                        in: RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    )
+            } else {
+                configuration.label
+                    .foregroundStyle(.primary)
+                    .background(
+                        Color(.tertiarySystemFill),
+                        in: RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    )
+            }
+        }
+        .scaleEffect(configuration.isPressed ? 0.97 : 1)
+        .animation(.snappy(duration: 0.18), value: configuration.isPressed)
+    }
+}
+
+private struct ShakeEffect: GeometryEffect {
+    var amount: CGFloat = 6
+    var shakesPerUnit: CGFloat = 3
+    var animatableData: CGFloat
+
+    func effectValue(size: CGSize) -> ProjectionTransform {
+        ProjectionTransform(
+            CGAffineTransform(
+                translationX: amount * sin(animatableData * .pi * shakesPerUnit),
+                y: 0
+            )
+        )
     }
 }
 
@@ -588,6 +816,7 @@ private struct ParamRow: View {
     }
 }
 
-private extension Color {
+extension Color {
     static let brand = Color(red: 194.0 / 255.0, green: 65.0 / 255.0, blue: 12.0 / 255.0)
+    static let brandBright = Color(red: 234.0 / 255.0, green: 88.0 / 255.0, blue: 12.0 / 255.0)
 }

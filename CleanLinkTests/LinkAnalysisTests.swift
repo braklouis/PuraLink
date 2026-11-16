@@ -167,4 +167,13 @@ final class LinkAnalysisTests: XCTestCase {
             "https://www.amazon.com/dp/B000?keywords=usb"
         )
     }
+
+    func testAnalyzePerformance() {
+        let url = LinkAnalyzer.sample
+        measure(metrics: [XCTClockMetric(), XCTMemoryMetric()]) {
+            for _ in 0..<1000 {
+                _ = LinkAnalyzer.analyze(url)
+            }
+        }
+    }
 }

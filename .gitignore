@@ -6,3 +6,4 @@ xcuserdata/
 *.xcresult
 screenshots/
 backups/
+build-release*/

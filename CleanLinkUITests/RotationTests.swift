@@ -8,6 +8,9 @@ final class RotationTests: XCTestCase {
     func testLandscapeLayout() throws {
         let app = XCUIApplication()
         app.launchArguments = [
+            "-AppleLanguages", "(zh-Hans)",
+            "-AppleLocale", "zh_Hans_CN",
+            "-disableAutoPaste", "YES",
             "-demoLink",
             "https://www.bilibili.com/video/BV1xx411c7mD?p=1&buvid=DEMO-DEVICE-ID&mid=DEMO-ACCOUNT-ID"
         ]
@@ -17,6 +20,7 @@ final class RotationTests: XCTestCase {
         XCTAssertTrue(app.navigationBars.firstMatch.waitForExistence(timeout: 10))
         Thread.sleep(forTimeInterval: 1.5)
         XCTAssertGreaterThan(app.windows.firstMatch.frame.width, app.windows.firstMatch.frame.height)
+        XCTAssertTrue(app.descendants(matching: .any)["cleanHeader"].waitForExistence(timeout: 10))
 
         let attachment = XCTAttachment(screenshot: XCUIScreen.main.screenshot())
         attachment.name = "landscape"
@@ -29,6 +33,7 @@ final class RotationTests: XCTestCase {
     func testScrolledLayout() throws {
         let app = XCUIApplication()
         app.launchArguments = [
+            "-disableAutoPaste", "YES",
             "-demoLink",
             "https://www.bilibili.com/video/BV1xx411c7mD?p=1&buvid=DEMO-DEVICE-ID&mid=DEMO-ACCOUNT-ID&share_source=QQ&timestamp=1700000000&up_id=123456"
         ]
@@ -49,5 +54,25 @@ final class RotationTests: XCTestCase {
         second.name = "scrolled-2"
         second.lifetime = .keepAlways
         add(second)
+    }
+
+    func testAutoCleanClipboard() throws {
+        let original = "https://www.bilibili.com/video/BV1xx411c7mD?p=1&buvid=DEMO-DEVICE-ID&mid=DEMO-ACCOUNT-ID"
+        let app = XCUIApplication()
+        app.launchArguments = ["-clipboardText", original]
+        app.launch()
+
+        XCTAssertTrue(
+            app.staticTexts["https://www.bilibili.com/video/BV1xx411c7mD?p=1"]
+                .waitForExistence(timeout: 10)
+        )
+    }
+
+    func testLaunchPerformance() throws {
+        measure(metrics: [XCTApplicationLaunchMetric()]) {
+            let app = XCUIApplication()
+            app.launchArguments = ["-disableAutoPaste", "YES"]
+            app.launch()
+        }
     }
 }

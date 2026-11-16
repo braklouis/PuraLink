@@ -2,10 +2,21 @@ import SwiftUI
 
 struct RulesView: View {
     @Environment(\.dismiss) private var dismiss
+    @AppStorage("autoCleanClipboard") private var autoCleanClipboard = true
+    @State private var appeared = false
 
     var body: some View {
         NavigationStack {
             List {
+                Section {
+                    Toggle(L10n.text("rules.behavior.autoClean"), isOn: $autoCleanClipboard)
+                        .tint(Color.brand)
+                } header: {
+                    Text(L10n.text("rules.behavior.header"))
+                } footer: {
+                    Text(L10n.text("rules.behavior.autoCleanFooter"))
+                }
+
                 Section {
                     Text(L10n.text("rules.principle.onlyKnown"))
                     Text(L10n.text("rules.principle.local"))
@@ -50,6 +61,10 @@ struct RulesView: View {
                     Button(L10n.text("rules.done")) { dismiss() }
                 }
             }
+            .opacity(appeared ? 1 : 0)
+            .offset(y: appeared ? 0 : 12)
+            .animation(.spring(response: 0.5, dampingFraction: 0.9), value: appeared)
+            .onAppear { appeared = true }
         }
     }
 
