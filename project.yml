@@ -1,0 +1,52 @@
+name: CleanLink
+options:
+  bundleIdPrefix: com.zhuziming
+  deploymentTarget:
+    iOS: "18.0"
+  developmentLanguage: en
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: SH8BZ79SCC
+    CODE_SIGN_STYLE: Automatic
+targets:
+  CleanLink:
+    type: application
+    platform: iOS
+    sources: [CleanLink]
+    info:
+      path: CleanLink/Info.plist
+      properties:
+        CFBundleDisplayName: Clean Link
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        CFBundleLocalizations: [en, zh-Hans, zh-Hant]
+        CFBundleDevelopmentRegion: en
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zhuziming.cleanlink
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+  CleanLinkTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [CleanLinkTests]
+    dependencies:
+      - target: CleanLink
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  CleanLink:
+    build:
+      targets:
+        CleanLink: all
+    test:
+      targets: [CleanLinkTests]
