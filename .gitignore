@@ -13,3 +13,5 @@ xcuserdata/
 screenshots/
 backups/
 build-release*/
+.secrets/
+*.p8

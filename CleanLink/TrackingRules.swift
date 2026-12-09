@@ -303,7 +303,7 @@ enum TrackingRules {
 
     static let xiaohongshu = PlatformRule(
         name: "Xiaohongshu",
-        suffixes: ["xiaohongshu.com", "xhslink.com"],
+        suffixes: ["xiaohongshu.com", "xhslink.com", "rednote.com", "rednotelink.com"],
         remove: [
             "appuid": info(.account, "账号 ID", "分享者的小红书用户 ID。"),
             "apptime": info(.time, "分享时间", "分享发生的时间戳。"),
@@ -332,7 +332,10 @@ enum TrackingRules {
             "wechatOrigin": info(.source, "微信来源", "微信分享来源标记。"),
             "channel_type": info(.source, "渠道类型", "分享渠道类型。"),
             "note_flow_source": info(.referrer, "推荐链路", "笔记推荐流来源。"),
-            "pc_source": info(.source, "PC 来源", "桌面端访问来源。")
+            "pc_source": info(.source, "PC 来源", "桌面端访问来源。"),
+            "commentAnchorType": info(.source, "评论锚点标记", "小红书分享附带的评论锚点标记。"),
+            "share_channel": info(.source, "分享渠道", "分享出去的目标平台（如 QQ、微信）。"),
+            "track_code": info(.session, "追踪码", "分享链路追踪码。")
         ],
         keep: [
             "xsec_token": info(.token, "访问令牌", "小红书用来校验分享权限；移除后可能打不开笔记。"),
@@ -851,7 +854,10 @@ enum TrackingRules {
         "sc_medium": ad("活动参数"),
         "sc_outcome": ad("活动参数"),
         "sc_geo": ad("活动参数"),
-        "sc_country": ad("活动参数")
+        "sc_country": ad("活动参数"),
+        "qq_aio_chat_type": info(.source, "QQ 聊天类型", "从 QQ 聊天窗口打开或分享链接时附加的会话类型标识（单聊/群聊等）。"),
+        "track_code": sessionInfo("追踪码"),
+        "share_channel": info(.source, "分享渠道", "分享出去的目标平台标识。")
     ]
 
     static let globalRemoveLower: [String: ParamInfo] = Dictionary(

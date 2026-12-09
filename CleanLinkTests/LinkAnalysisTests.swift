@@ -32,6 +32,26 @@ final class LinkAnalysisTests: XCTestCase {
         XCTAssertEqual(analysis.params.first { $0.name == "appuid" }?.category, .tracking)
     }
 
+    func testRedNoteQQShareStripsAllTrackersAndKeepsXsecTokens() throws {
+        let raw = "https://www.rednote.com/discovery/item/6b18be3c00000000040190bf?app_platform=android&ignoreEngage=true&app_version=9.57.0&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=DEMO_XSEC_TOKEN%3D&author_share=1&commentAnchorType=0&xhsshare=QQ&shareRedId=DEMO_RED_ID&apptime=1796807906&share_id=1b0f7e4240174ab0ab4525fb344a09d8&share_channel=qq&track_code=DEMO_TRACK&qq_aio_chat_type=3"
+        let analysis = try XCTUnwrap(LinkAnalyzer.analyze(raw))
+
+        XCTAssertEqual(analysis.platformName, "Xiaohongshu")
+        XCTAssertEqual(analysis.defaultRemoved.count, 14)
+        XCTAssertEqual(
+            analysis.cleanedURL(removing: analysis.defaultRemoved),
+            "https://www.rednote.com/discovery/item/6b18be3c00000000040190bf?xsec_source=app_share&xsec_token=DEMO_XSEC_TOKEN%3D"
+        )
+
+        let generic = try XCTUnwrap(
+            LinkAnalyzer.analyze("https://example.com/post?id=1&qq_aio_chat_type=3&track_code=abc")
+        )
+        XCTAssertEqual(
+            generic.cleanedURL(removing: generic.defaultRemoved),
+            "https://example.com/post?id=1"
+        )
+    }
+
     func testYouTubeRemovesShareTokenButKeepsTimestamp() throws {
         let analysis = try XCTUnwrap(
             LinkAnalyzer.analyze("https://youtu.be/abc?si=tracking123&t=42")

@@ -56,6 +56,7 @@
               "pk_keyword",
               "pk_medium",
               "pk_source",
+              "qq_aio_chat_type",
               "rb_clickid",
               "s_cid",
               "s_kwcid",
@@ -66,7 +67,9 @@
               "sc_geo",
               "sc_medium",
               "sc_outcome",
+              "share_channel",
               "srsltid",
+              "track_code",
               "trkCampaign",
               "trk_contact",
               "trk_link",
@@ -182,12 +185,14 @@
               "appuid",
               "author_share",
               "channel_type",
+              "commentAnchorType",
               "exsource",
               "from_spmid",
               "ignoreEngage",
               "note_flow_source",
               "pc_source",
               "shareRedId",
+              "share_channel",
               "share_from_user_hidden",
               "share_id",
               "share_medium",
@@ -198,6 +203,7 @@
               "source",
               "spmid",
               "timestamp",
+              "track_code",
               "type",
               "unique_k",
               "wechatOrigin",
@@ -212,7 +218,9 @@
     "condition": {
       "requestDomains": [
         "xiaohongshu.com",
-        "xhslink.com"
+        "xhslink.com",
+        "rednote.com",
+        "rednotelink.com"
       ],
       "resourceTypes": [
         "main_frame"

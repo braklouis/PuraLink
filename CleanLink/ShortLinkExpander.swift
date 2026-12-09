@@ -21,6 +21,7 @@ enum ShortLinkExpander {
     static let shortLinkHosts: Set<String> = [
         "b23.tv",
         "xhslink.com",
+        "rednotelink.com",
         "v.douyin.com",
         "t.cn",
         "t.co",

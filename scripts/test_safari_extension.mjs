@@ -230,6 +230,19 @@ assert.ok(cleaner, "CleanLinkCleaner should initialize from CLEANLINK_RULES");
 }
 
 {
+  const res = cleaner.inspectURL(
+    "https://www.rednote.com/discovery/item/6b18be3c00000000040190bf?app_platform=android&ignoreEngage=true&app_version=9.57.0&share_from_user_hidden=true&xsec_source=app_share&type=normal&xsec_token=DEMO_XSEC_TOKEN%3D&author_share=1&commentAnchorType=0&xhsshare=QQ&shareRedId=DEMO_RED_ID&apptime=1796807906&share_id=1b0f7e4240174ab0ab4525fb344a09d8&share_channel=qq&track_code=DEMO_TRACK&qq_aio_chat_type=3"
+  );
+  assert.equal(res.platformName, "Xiaohongshu");
+  assert.equal(
+    res.cleaned,
+    "https://www.rednote.com/discovery/item/6b18be3c00000000040190bf?xsec_source=app_share&xsec_token=DEMO_XSEC_TOKEN%3D"
+  );
+  assert.equal(res.removed.length, 14);
+  assert.equal(res.kept.map((x) => x.name).join(","), "xsec_source,xsec_token");
+}
+
+{
   const res = cleaner.inspectURL("https://youtu.be/abc?si=tracking123&t=42");
   assert.equal(res.platformName, "YouTube");
   assert.equal(res.cleaned, "https://youtu.be/abc?t=42");
