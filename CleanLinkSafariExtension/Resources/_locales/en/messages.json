@@ -1,0 +1,22 @@
+{
+  "extension_name": {
+    "message": "PuraLink",
+    "description": "Extension name"
+  },
+  "extension_description": {
+    "message": "Automatically removes link tracking parameters and redirects, showing removed vs. kept items. 100% local.",
+    "description": "Extension description"
+  },
+  "command_copy_clean": {
+    "message": "Copy clean URL of current tab",
+    "description": "Keyboard shortcut description for copying the clean URL"
+  },
+  "context_copy_clean_link": {
+    "message": "Copy Clean Link",
+    "description": "Context menu item for copying a cleaned link"
+  },
+  "context_copy_clean_page": {
+    "message": "Copy Clean Page Link",
+    "description": "Context menu item for copying the cleaned current page URL"
+  }
+}

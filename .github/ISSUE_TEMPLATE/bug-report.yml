@@ -1,0 +1,57 @@
+name: Bug Report / 问题反馈
+description: Report a bug in Clean Link apps or browser extensions / 反馈净链原生应用或浏览器扩展的问题
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Environment / 运行环境
+      description: Which Clean Link platform or browser extension are you using? / 您使用的是哪个平台或浏览器扩展？
+      options:
+        - Safari (iOS)
+        - Safari (macOS)
+        - Chrome / Chromium
+        - Firefox
+        - iOS App / Share Extension
+        - macOS App / Menu Bar
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version / 版本信息
+      description: Clean Link version plus OS or browser version / 净链版本以及系统或浏览器版本
+      placeholder: e.g. Clean Link 1.0.0, macOS 15.3 / Safari 18.3
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce / 复现步骤
+      description: Clear steps to trigger the issue / 请描述触发该问题的操作步骤
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: Expected vs Actual Behavior / 预期与实际结果
+      description: What did you expect to happen, and what happened instead? / 请描述预期行为与实际表现（如涉及链接请隐去敏感 Token）
+    validations:
+      required: true
+
+  - type: textarea
+    id: extra_context
+    attributes:
+      label: Additional Context / 其他补充
+      description: Screenshots, console errors, or custom rules involved (optional) / 截图、报错信息或相关自定义规则（可选）
+    validations:
+      required: false

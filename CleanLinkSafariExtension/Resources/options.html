@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>PuraLink — Custom Rules</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="brand">
+        <img class="brand-icon" src="images/icon-96.png" alt="">
+        <div>
+          <h1 class="brand-title" id="pageTitle">素链 · 自定义规则</h1>
+          <p class="brand-sub" id="pageSub">自定义规则优先于内置规则执行，100% 本地存储</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="lang-segment" id="languageSegment" role="group" aria-label="Language">
+          <button class="lang-btn active" type="button" data-lang="auto" id="langAutoBtn">自动</button>
+          <button class="lang-btn" type="button" data-lang="zh-Hans">中文</button>
+          <button class="lang-btn" type="button" data-lang="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card rules-card">
+        <div class="card-head">
+          <div class="mode-tabs" role="tablist">
+            <button class="mode-tab active" type="button" data-mode="list" id="modeListBtn">列表模式</button>
+            <button class="mode-tab" type="button" data-mode="script" id="modeScriptBtn">DSL 脚本模式</button>
+          </div>
+          <div class="head-meta">
+            <span class="count-pill" id="ruleCountPill">0 条规则</span>
+            <button class="ghost-btn" type="button" id="loadSamplesBtn">载入示例</button>
+          </div>
+        </div>
+
+        <div id="listPanel">
+          <form class="add-form" id="addRuleForm">
+            <div class="form-row">
+              <label class="field">
+                <span class="field-label" id="domainLabel">域名（可选，留空为全局）</span>
+                <input type="text" id="ruleDomain" placeholder="bilibili.com">
+              </label>
+              <label class="field">
+                <span class="field-label" id="patternLabel">参数名 / 模式</span>
+                <input type="text" id="rulePattern" placeholder="share_" required>
+              </label>
+            </div>
+            <div class="form-row form-row-compact">
+              <label class="field">
+                <span class="field-label" id="matchModeLabel">匹配方式</span>
+                <select id="ruleMatchMode">
+                  <option value="exact" id="optExact">精确匹配</option>
+                  <option value="prefix" id="optPrefix">前缀匹配</option>
+                  <option value="regex" id="optRegex">正则表达式</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label" id="actionLabel">动作</span>
+                <select id="ruleAction">
+                  <option value="remove" id="optRemove">移除参数</option>
+                  <option value="keep" id="optKeep">强制保留 (+keep)</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field-label" id="noteLabel">备注（可选）</span>
+                <input type="text" id="ruleNote" placeholder="说明">
+              </label>
+              <div class="field field-submit">
+                <span class="field-label">&nbsp;</span>
+                <button class="primary-btn" type="submit" id="addRuleBtn">添加规则</button>
+              </div>
+            </div>
+            <div class="error-banner" id="formError" hidden></div>
+          </form>
+
+          <div class="rules-list" id="rulesList"></div>
+          <div class="empty-state" id="emptyState" hidden>暂无自定义规则，可在上方添加或切换至 DSL 脚本模式。</div>
+
+          <div class="native-section" id="nativeSection" hidden>
+            <div class="native-title" id="nativeTitle">来自桌面 / iOS 客户端同步规则（只读）</div>
+            <div class="rules-list" id="nativeRulesList"></div>
+          </div>
+        </div>
+
+        <div id="scriptPanel" hidden>
+          <div class="dsl-hint" id="dslHint">
+            语法：<code># 注释</code> · <code>!禁用</code> · <code>+保留</code> · <code>域名: 参数</code> · <code>前缀*</code> · <code>/正则/</code>
+          </div>
+          <textarea class="dsl-editor" id="dslTextarea" rows="11" spellcheck="false" placeholder="# 示例&#10;bilibili.com: share_* # 移除分享前缀&#10;+xiaohongshu.com: xsec_token # 强制保留&#10;/^trk_/"></textarea>
+          <div class="error-banner" id="dslError" hidden></div>
+          <div class="script-actions">
+            <span class="status-text" id="dslStatus"></span>
+            <button class="primary-btn" type="button" id="applyDslBtn">应用脚本规则</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card tester-card">
+        <div class="card-head">
+          <div>
+            <h2 class="section-title" id="testerTitle">实时链接测试</h2>
+            <p class="section-sub" id="testerSub">粘贴任意链接，实时预览自定义规则与内置规则合并后的效果</p>
+          </div>
+          <button class="ghost-btn" type="button" id="fillSampleUrlBtn">填入示例链接</button>
+        </div>
+
+        <textarea class="url-input" id="testUrlInput" rows="3" spellcheck="false" placeholder="https://www.bilibili.com/video/BV1xx411c7mD?p=1&share_source=QQ&utm_custom=1"></textarea>
+
+        <div class="tester-result" id="testerResult" hidden>
+          <div class="cleaned-box">
+            <div class="cleaned-meta">
+              <span class="cleaned-label" id="cleanedLabel">净化结果</span>
+              <span class="platform-pill" id="testerPlatformPill">通用规则</span>
+            </div>
+            <div class="cleaned-url-row">
+              <code class="cleaned-url" id="cleanedUrlOutput"></code>
+              <div class="cleaned-url-actions">
+                <button class="pill-btn" type="button" id="copyTestedBtn">复制</button>
+                <button class="pill-btn" type="button" id="openTestedBtn">浏览器打开</button>
+                <button class="pill-btn" type="button" id="qrTestedBtn">二维码</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="tester-qr-panel" id="testerQrPanel" hidden>
+            <div class="qr-canvas-wrap">
+              <canvas id="testerQrCanvas" width="168" height="168"></canvas>
+            </div>
+            <button class="pill-btn" type="button" id="downloadTestedQrBtn">下载 PNG</button>
+          </div>
+
+          <div class="diff-columns">
+            <div class="diff-col">
+              <div class="group-badge kept-badge" id="testerKeptHeader">已保留 (0)</div>
+              <div class="param-list" id="testerKeptList"></div>
+            </div>
+            <div class="diff-col">
+              <div class="group-badge removed-badge" id="testerRemovedHeader">已删除 (0)</div>
+              <div class="param-list" id="testerRemovedList"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tester-batch-panel" id="testerBatchPanel" hidden>
+          <div class="batch-head">
+            <span class="group-badge kept-badge" id="testerBatchTitle">批量净化（0 条链接）</span>
+            <button class="pill-btn" type="button" id="copyAllBatchBtn">复制全部纯净链接</button>
+          </div>
+          <div class="batch-list" id="testerBatchList"></div>
+        </div>
+        <div class="empty-state" id="testerEmpty">输入有效 http/https 链接即可查看保留与删除明细。</div>
+      </section>
+    </div>
+  </div>
+  <script src="rules_data.js"></script>
+  <script src="cleaner.js"></script>
+  <script src="qrcode.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

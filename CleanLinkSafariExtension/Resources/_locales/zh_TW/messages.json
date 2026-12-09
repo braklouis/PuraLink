@@ -1,0 +1,22 @@
+{
+  "extension_name": {
+    "message": "素鏈 · PuraLink",
+    "description": "Extension name"
+  },
+  "extension_description": {
+    "message": "自動剝離連結中的追蹤參數與外鏈跳轉包裝，並清晰顯示刪除了什麼、保留了什麼。100% 本機執行，零遙測。",
+    "description": "Extension description"
+  },
+  "command_copy_clean": {
+    "message": "複製目前分頁的純淨連結",
+    "description": "Keyboard shortcut description for copying the clean URL"
+  },
+  "context_copy_clean_link": {
+    "message": "複製純淨連結",
+    "description": "Context menu item for copying a cleaned link"
+  },
+  "context_copy_clean_page": {
+    "message": "複製目前頁面純淨連結",
+    "description": "Context menu item for copying the cleaned current page URL"
+  }
+}

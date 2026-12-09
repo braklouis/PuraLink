@@ -1,0 +1,44 @@
+name: Extension CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+
+jobs:
+  extension-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Sync Safari & extension rules from Swift sources
+        run: python3 scripts/sync_safari_rules.py
+
+      - name: Verify checked-in rules are in sync
+        run: git diff --exit-code CleanLinkSafariExtension/Resources/rules_dnr.json CleanLinkSafariExtension/Resources/rules_data.js
+
+      - name: Build browser extensions
+        run: python3 scripts/build_browser_extensions.py
+
+      - name: Run extension & anti-fingerprinting tests
+        run: node scripts/test_safari_extension.mjs
+
+      - name: Upload dist artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: cleanlink-browser-extensions
+          path: dist/
+          if-no-files-found: error

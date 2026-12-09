@@ -3,41 +3,244 @@ options:
   bundleIdPrefix: com.zhuziming
   deploymentTarget:
     iOS: "18.0"
+    macOS: "15.0"
   developmentLanguage: en
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.1.0"
-    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "2"
     DEVELOPMENT_TEAM: SH8BZ79SCC
     CODE_SIGN_STYLE: Automatic
+    DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
 targets:
   CleanLink:
     type: application
     platform: iOS
-    sources: [CleanLink]
+    sources:
+      - path: CleanLink
+        excludes:
+          - Info.plist
+          - Info-macOS.plist
+          - App-iOS.entitlements
+          - App-macOS.entitlements
+    dependencies:
+      - target: CleanLinkSafariExtension
+      - target: CleanLinkShareExtension
     info:
       path: CleanLink/Info.plist
       properties:
-        CFBundleDisplayName: Clean Link
+        CFBundleDisplayName: PuraLink
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
         CFBundleLocalizations: [en, zh-Hans, zh-Hant]
         CFBundleDevelopmentRegion: en
+        NSCameraUsageDescription: "PuraLink uses the camera to scan QR codes and strip tracking parameters before you open the URL."
         UILaunchScreen: {}
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.zhuziming.cleanlink
+        CODE_SIGN_ENTITLEMENTS: CleanLink/App-iOS.entitlements
         TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_INCLUDE_ALL_APPICON_ASSETS: YES
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+      configs:
+        Release:
+          SWIFT_OPTIMIZATION_LEVEL: "-Osize"
+          ASSETCATALOG_COMPILER_OPTIMIZATION: space
+  CleanLinkSafariExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: CleanLinkSafariExtension/SafariWebExtensionHandler.swift
+      - path: CleanLink/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/manifest.json
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/rules_dnr.json
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/rules_data.js
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/cleaner.js
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/qrcode.js
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/background.js
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/content.js
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/popup.html
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/popup.css
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/popup.js
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/options.html
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/options.css
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/options.js
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/images
+        type: folder
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/_locales
+        type: folder
+        buildPhase: resources
+    info:
+      path: CleanLinkSafariExtension/Info.plist
+      properties:
+        CFBundleDisplayName: PuraLink
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, zh-Hans, zh-Hant]
+        CFBundleDevelopmentRegion: en
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.Safari.web-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SafariWebExtensionHandler
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zhuziming.cleanlink.safari-extension
+        CODE_SIGN_ENTITLEMENTS: CleanLinkSafariExtension/Extension-iOS.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+  CleanLinkShareExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: CleanLinkShareExtension/ShareViewController.swift
+      - path: CleanLinkShareExtension/ShareExtensionView.swift
+      - path: CleanLink/SharedDefaults.swift
+      - path: CleanLink/LinkAnalysis.swift
+      - path: CleanLink/TrackingRules.swift
+      - path: CleanLink/TrackingRules+Domestic.swift
+      - path: CleanLink/TrackingRules+International.swift
+      - path: CleanLink/CustomRules.swift
+      - path: CleanLink/L10n.swift
+      - path: CleanLink/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      - path: CleanLink
+        includes:
+          - "*.lproj/Localizable.strings"
+        buildPhase: resources
+    info:
+      path: CleanLinkShareExtension/Info.plist
+      properties:
+        CFBundleDisplayName: PuraLink
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, zh-Hans, zh-Hant]
+        CFBundleDevelopmentRegion: en
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsText: true
+              NSExtensionActivationSupportsWebURLWithMaxCount: 1
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zhuziming.cleanlink.share-extension
+        CODE_SIGN_ENTITLEMENTS: CleanLinkShareExtension/Share-iOS.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: YES
+  CleanLink-macOS:
+    type: application
+    platform: macOS
+    productName: PuraLink
+    sources:
+      - path: CleanLink
+        excludes:
+          - Info.plist
+          - Info-macOS.plist
+          - App-iOS.entitlements
+          - App-macOS.entitlements
+    dependencies:
+      - target: CleanLinkSafariExtension-macOS
+        embed: true
+    info:
+      path: CleanLink/Info-macOS.plist
+      properties:
+        CFBundleDisplayName: PuraLink
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        LSApplicationCategoryType: public.app-category.utilities
+        CFBundleLocalizations: [en, zh-Hans, zh-Hant]
+        CFBundleDevelopmentRegion: en
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zhuziming.cleanlink
+        PRODUCT_NAME: PuraLink
+        CODE_SIGN_ENTITLEMENTS: CleanLink/App-macOS.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        COMBINE_HIDPI_IMAGES: YES
         GENERATE_INFOPLIST_FILE: YES
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
       configs:
         Release:
           SWIFT_OPTIMIZATION_LEVEL: "-Osize"
-          ASSETCATALOG_COMPILER_OPTIMIZATION: space
+  CleanLinkSafariExtension-macOS:
+    type: app-extension
+    platform: macOS
+    sources:
+      - path: CleanLinkSafariExtension/SafariWebExtensionHandler.swift
+      - path: CleanLink/PrivacyInfo.xcprivacy
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/manifest.json
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/rules_dnr.json
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/rules_data.js
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/cleaner.js
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/qrcode.js
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/background.js
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/content.js
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/popup.html
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/popup.css
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/popup.js
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/options.html
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/options.css
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/options.js
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/images
+        type: folder
+        buildPhase: resources
+      - path: CleanLinkSafariExtension/Resources/_locales
+        type: folder
+        buildPhase: resources
+    info:
+      path: CleanLinkSafariExtension/Info-macOS.plist
+      properties:
+        CFBundleDisplayName: PuraLink
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [en, zh-Hans, zh-Hant]
+        CFBundleDevelopmentRegion: en
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.Safari.web-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SafariWebExtensionHandler
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.zhuziming.cleanlink.safari-extension
+        CODE_SIGN_ENTITLEMENTS: CleanLinkSafariExtension/Extension-macOS.entitlements
+        ENABLE_HARDENED_RUNTIME: YES
+        GENERATE_INFOPLIST_FILE: YES
   CleanLinkTests:
     type: bundle.unit-test
     platform: iOS
@@ -63,5 +266,13 @@ schemes:
     build:
       targets:
         CleanLink: all
+    run:
+      storeKitConfiguration: CleanLink.storekit
     test:
       targets: [CleanLinkTests, CleanLinkUITests]
+  CleanLink-macOS:
+    build:
+      targets:
+        CleanLink-macOS: all
+    run:
+      storeKitConfiguration: CleanLink.storekit

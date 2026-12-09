@@ -1,1 +1,3 @@
-"CFBundleDisplayName" = "净链";
+"CFBundleDisplayName" = "素链";
+"CFBundleName" = "素链";
+"NSCameraUsageDescription" = "素链需要使用相机扫描二维码，在打开网页前于本机剥离追踪参数。";

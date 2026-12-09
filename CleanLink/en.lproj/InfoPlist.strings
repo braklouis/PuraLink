@@ -1,1 +1,3 @@
-"CFBundleDisplayName" = "Clean Link";
+"CFBundleDisplayName" = "PuraLink";
+"CFBundleName" = "PuraLink";
+"NSCameraUsageDescription" = "PuraLink uses the camera to scan QR codes and strip tracking parameters before you open the URL.";

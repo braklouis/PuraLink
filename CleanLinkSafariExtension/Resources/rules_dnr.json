@@ -1,0 +1,2966 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "_ga",
+              "_gcl_au",
+              "_gl",
+              "_hsenc",
+              "_hsmi",
+              "dclid",
+              "ef_id",
+              "elqTrack",
+              "elqTrackId",
+              "epik",
+              "fbclid",
+              "gad_source",
+              "gbraid",
+              "gclid",
+              "gclsrc",
+              "hsCtaTracking",
+              "hsa_acc",
+              "hsa_ad",
+              "hsa_cam",
+              "hsa_grp",
+              "hsa_kw",
+              "hsa_la",
+              "hsa_mt",
+              "hsa_net",
+              "hsa_ol",
+              "hsa_src",
+              "hsa_tgt",
+              "hsa_ver",
+              "igsh",
+              "igshid",
+              "li_fat_id",
+              "mc_cid",
+              "mc_eid",
+              "mkt_tok",
+              "msclkid",
+              "mtm_campaign",
+              "mtm_cid",
+              "mtm_content",
+              "mtm_keyword",
+              "mtm_medium",
+              "mtm_source",
+              "oly_anon_id",
+              "oly_enc_id",
+              "pk_campaign",
+              "pk_content",
+              "pk_keyword",
+              "pk_medium",
+              "pk_source",
+              "rb_clickid",
+              "s_cid",
+              "s_kwcid",
+              "sc_campaign",
+              "sc_channel",
+              "sc_content",
+              "sc_country",
+              "sc_geo",
+              "sc_medium",
+              "sc_outcome",
+              "srsltid",
+              "trkCampaign",
+              "trk_contact",
+              "trk_link",
+              "trk_module",
+              "trk_msg",
+              "trk_sid",
+              "ttclid",
+              "twclid",
+              "utm_campaign",
+              "utm_cid",
+              "utm_content",
+              "utm_id",
+              "utm_medium",
+              "utm_name",
+              "utm_psn",
+              "utm_pubreferrer",
+              "utm_reader",
+              "utm_referrer",
+              "utm_social",
+              "utm_social-type",
+              "utm_source",
+              "utm_swu",
+              "utm_term",
+              "vero_conv",
+              "vero_id",
+              "wbraid",
+              "wickedid",
+              "yclid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "-Arouter",
+              "bbid",
+              "bcut",
+              "broadcast_type",
+              "bsource",
+              "buvid",
+              "csource",
+              "from_source",
+              "from_spmid",
+              "hotRank",
+              "hotrank",
+              "is_story_h5",
+              "launch_id",
+              "live_from",
+              "mid",
+              "msource",
+              "plat_id",
+              "seid",
+              "session_id",
+              "share_from",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_source",
+              "share_tag",
+              "share_times",
+              "spm_id_from",
+              "spmid",
+              "tab",
+              "timestamp",
+              "ts",
+              "unique_k",
+              "up_id",
+              "vd_source",
+              "visit_id",
+              "vt"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "bilibili.com",
+        "b23.tv",
+        "bilibili.tv"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "app_platform",
+              "app_version",
+              "apptime",
+              "appuid",
+              "author_share",
+              "channel_type",
+              "exsource",
+              "from_spmid",
+              "ignoreEngage",
+              "note_flow_source",
+              "pc_source",
+              "shareRedId",
+              "share_from_user_hidden",
+              "share_id",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_source",
+              "share_tag",
+              "source",
+              "spmid",
+              "timestamp",
+              "type",
+              "unique_k",
+              "wechatOrigin",
+              "wechatWid",
+              "xhs_g_s",
+              "xhsshare"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "xiaohongshu.com",
+        "xhslink.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "_r",
+              "_t",
+              "checksum",
+              "did",
+              "enter_from",
+              "from_spmid",
+              "from_ssr",
+              "iid",
+              "is_from_webapp",
+              "modeFrom",
+              "previous_page",
+              "refer",
+              "sec_uid",
+              "sender_device",
+              "share_app_id",
+              "share_channel",
+              "share_copy_type",
+              "share_id",
+              "share_iid",
+              "share_item_id",
+              "share_link_id",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_sign",
+              "share_source",
+              "share_tag",
+              "share_token",
+              "share_uid",
+              "share_version",
+              "source",
+              "spmid",
+              "timestamp",
+              "titleType",
+              "tt_from",
+              "u_code",
+              "ug_btm",
+              "unique_k",
+              "video_share_track_ver",
+              "with_sec_did"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "douyin.com",
+        "iesdouyin.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 5,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "authorId",
+              "from_spmid",
+              "shareId",
+              "shareUid",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_source",
+              "share_tag",
+              "spmid",
+              "timestamp",
+              "unique_k"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "kuaishou.com",
+        "kwai.com",
+        "gifshow.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 6,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "band_rank",
+              "cate",
+              "extparam",
+              "featurecode",
+              "from",
+              "from_spmid",
+              "isappinstalled",
+              "lfid",
+              "luicode",
+              "refer_flag",
+              "s_trans",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_source",
+              "share_tag",
+              "sharetype",
+              "spmid",
+              "subtype",
+              "timestamp",
+              "uid",
+              "unique_k",
+              "wm"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "weibo.com",
+        "weibo.cn"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "from_spmid",
+              "s_r",
+              "s_s",
+              "s_t",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_source",
+              "share_tag",
+              "spmid",
+              "timestamp",
+              "unique_k",
+              "utm_psn"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "zhihu.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "enter_from",
+              "from_spmid",
+              "share_id",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_source",
+              "share_tag",
+              "share_uid",
+              "source",
+              "spmid",
+              "timestamp",
+              "unique_k"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "toutiao.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 9,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "f",
+              "oq",
+              "rsp",
+              "sclient",
+              "sourceid",
+              "tn",
+              "usm",
+              "usp"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "baidu.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 10,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "from",
+              "from_spmid",
+              "share_id",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_source",
+              "share_tag",
+              "share_uid",
+              "source",
+              "spmid",
+              "timestamp",
+              "unique_k"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "douban.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 11,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "from_spmid",
+              "share_id",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_source",
+              "share_tag",
+              "share_uid",
+              "spmid",
+              "timestamp",
+              "unique_k"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "hupu.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 12,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "from",
+              "from_spmid",
+              "share_id",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_source",
+              "share_tag",
+              "share_uid",
+              "spmid",
+              "timestamp",
+              "unique_k"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "smzdm.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 13,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "ali_refid",
+              "ali_trackid",
+              "app",
+              "cpp",
+              "pvid",
+              "scm",
+              "shareUniqueId",
+              "share_crt_v",
+              "share_crt_vid",
+              "shareuniqueid",
+              "shareurl",
+              "short_name",
+              "sm",
+              "sourceType",
+              "sp_abtk",
+              "sp_tk",
+              "spm",
+              "suid",
+              "tbSocialPopKey",
+              "ttid",
+              "un",
+              "un_site",
+              "ut_sk",
+              "utparam"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "taobao.com",
+        "tmall.com",
+        "tb.cn"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 14,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "app",
+              "forceFlush",
+              "scm",
+              "shareUniqueId",
+              "share_crt_v",
+              "sourceType",
+              "spm",
+              "suid",
+              "un",
+              "ut_sk"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "goofish.com",
+        "2.taobao.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 15,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "PTAG",
+              "ad_od",
+              "cu",
+              "from_spmid",
+              "scm",
+              "share_id",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_source",
+              "share_tag",
+              "share_uid",
+              "spm",
+              "spmid",
+              "timestamp",
+              "unique_k",
+              "utm_user"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "jd.com",
+        "3.cn"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 16,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "_x_share_channel",
+              "_x_share_platform",
+              "_x_share_source",
+              "_x_share_time",
+              "_x_share_uid",
+              "from_spmid",
+              "refer_share_channel",
+              "refer_share_id",
+              "refer_share_source",
+              "refer_share_uid",
+              "share_id",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_source",
+              "share_tag",
+              "share_uid",
+              "spmid",
+              "timestamp",
+              "unique_k"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "pinduoduo.com",
+        "yangkeduo.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 17,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "from_spmid",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_source",
+              "share_tag",
+              "share_uid",
+              "spmid",
+              "suid",
+              "timestamp",
+              "unique_k"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "meituan.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 18,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "from_spmid",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_source",
+              "share_tag",
+              "share_uid",
+              "spmid",
+              "suid",
+              "timestamp",
+              "unique_k"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "dianping.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 19,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "abtest_cookie",
+              "ascene",
+              "clicktime",
+              "devicetype",
+              "enterid",
+              "exportkey",
+              "from",
+              "isappinstalled",
+              "key",
+              "mpshare",
+              "nettype",
+              "pass_ticket",
+              "poc_token",
+              "realreporttime",
+              "scene",
+              "sessionid",
+              "sharer_shareinfo",
+              "sharer_shareinfo_first",
+              "sharer_sharetime",
+              "srcid",
+              "subscene",
+              "version",
+              "wx_header"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "mp.weixin.qq.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 20,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "ADTAG",
+              "from",
+              "from_spmid",
+              "open_from",
+              "ptag",
+              "second_share",
+              "share_id",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_source",
+              "share_tag",
+              "share_uid",
+              "spmid",
+              "timestamp",
+              "unique_k",
+              "url_from",
+              "vuid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "v.qq.com",
+        "m.v.qq.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 21,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "fr",
+              "from_spmid",
+              "msrc",
+              "p1",
+              "r_area",
+              "r_kt",
+              "r_source",
+              "s",
+              "sh_plt",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_source",
+              "share_tag",
+              "social_platform",
+              "spmid",
+              "src",
+              "timestamp",
+              "unique_k",
+              "vfrm",
+              "vfrmblk",
+              "vfrmrst"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "iqiyi.com",
+        "iq.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 22,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "firsttime",
+              "from",
+              "from_spmid",
+              "s",
+              "scm",
+              "share_id",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_source",
+              "share_tag",
+              "sharekey",
+              "source",
+              "spm",
+              "spmid",
+              "timestamp",
+              "unique_k"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "youku.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 23,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "s",
+              "share_id",
+              "share_medium",
+              "share_source",
+              "timestamp"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "xiaoyuzhoufm.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 24,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "commandShareId",
+              "from_spmid",
+              "shareFrom",
+              "shareLevel",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_source",
+              "share_tag",
+              "shrdt",
+              "shrdv",
+              "shrh5",
+              "shrid",
+              "shrpid",
+              "spmid",
+              "timestamp",
+              "uid",
+              "unique_k",
+              "v"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "ximalaya.com",
+        "xima.tv"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 25,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "from",
+              "ref",
+              "s",
+              "share_depth",
+              "share_id",
+              "share_medium",
+              "share_source",
+              "share_user_id",
+              "source"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "okjike.com",
+        "m.okjike.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 26,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "enter_from",
+              "from",
+              "ref",
+              "share_id",
+              "share_token",
+              "source"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "juejin.cn"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 27,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "biz_id",
+              "from",
+              "ops_request_misc",
+              "request_id",
+              "shareId",
+              "share_token",
+              "source",
+              "spm",
+              "ydreferer"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "csdn.net"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 28,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "from",
+              "ref",
+              "share_id",
+              "share_source",
+              "source"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "sspai.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 29,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "chl",
+              "dfid",
+              "from",
+              "from_spmid",
+              "mid",
+              "platform",
+              "share_id",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_source",
+              "share_tag",
+              "share_uid",
+              "sharefrom",
+              "spmid",
+              "timestamp",
+              "unique_k",
+              "userid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "kugou.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 30,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "callapp",
+              "callnative",
+              "from",
+              "platform",
+              "share_id",
+              "share_source",
+              "src",
+              "uid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "amap.com",
+        "gaode.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 31,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "channel",
+              "from",
+              "from_spmid",
+              "platform",
+              "shareFrom",
+              "share_id",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_source",
+              "share_tag",
+              "share_uid",
+              "share_user_id",
+              "source",
+              "spmid",
+              "timestamp",
+              "unique_k"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "dewu.com",
+        "poizon.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 32,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "ccm_open_type",
+              "doc_from",
+              "from",
+              "lark_share_id",
+              "share_id",
+              "share_token",
+              "source"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "feishu.cn",
+        "larksuite.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 33,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "app",
+              "feature",
+              "kw",
+              "pp",
+              "si"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "music.youtube.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 34,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "ab_channel",
+              "app",
+              "embeds_referring_euri",
+              "feature",
+              "kw",
+              "pp",
+              "si",
+              "source_ve_path"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "youtube.com",
+        "youtu.be"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 35,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "cn",
+              "mx",
+              "ref_src",
+              "ref_url",
+              "s",
+              "src",
+              "t",
+              "twclid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "x.com",
+        "twitter.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 36,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "igsh",
+              "igshid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "instagram.com",
+        "instagr.am"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 37,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "share_id",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_source",
+              "slof",
+              "timestamp",
+              "xmt"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "threads.net",
+        "threads.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 38,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "__tn__",
+              "_rdr",
+              "eav",
+              "extid",
+              "fref",
+              "hc_ref",
+              "mibextid",
+              "paipv",
+              "rc",
+              "rdid",
+              "ref",
+              "refid",
+              "sfnsn",
+              "share_url"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "facebook.com",
+        "fb.com",
+        "fb.watch"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 39,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "correlation_id",
+              "euid",
+              "rdt",
+              "rdt_cid",
+              "ref",
+              "ref_source",
+              "share_id"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "reddit.com",
+        "redd.it"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 40,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "eid",
+              "lici",
+              "lipi",
+              "midSig",
+              "midToken",
+              "refId",
+              "refid",
+              "trackingId",
+              "trk"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "linkedin.com",
+        "lnkd.in"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 41,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "nic",
+              "nic_v2",
+              "sender",
+              "share_id"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "pinterest.com",
+        "pin.it"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 42,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "cid",
+              "share_id",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_source",
+              "sid",
+              "timestamp"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "snapchat.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 43,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "start",
+              "startgroup",
+              "tgaddr"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "t.me",
+        "telegram.me"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 44,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "_r",
+              "_t",
+              "checksum",
+              "enter_from",
+              "from_ssr",
+              "is_copy_url",
+              "is_from_webapp",
+              "refer",
+              "sec_uid",
+              "sender_device",
+              "share_app_id",
+              "share_channel",
+              "share_copy_type",
+              "share_iid",
+              "share_item_id",
+              "share_link_id",
+              "share_sign",
+              "share_token",
+              "share_uid",
+              "share_version",
+              "source",
+              "timestamp",
+              "titleType",
+              "u_code",
+              "ug_btm",
+              "video_share_track_ver"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "tiktok.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 45,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "ref",
+              "referrer",
+              "tt_content",
+              "tt_email",
+              "tt_medium"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "twitch.tv"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 46,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "ref",
+              "share_id",
+              "share_source",
+              "shared",
+              "si"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "soundcloud.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 47,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "context",
+              "dl_branch",
+              "nd",
+              "si",
+              "sp_cid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "open.spotify.com",
+        "spotify.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 48,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "at",
+              "ct",
+              "ign-itscg",
+              "ign-itsct",
+              "itscg",
+              "itsct",
+              "mt",
+              "uo"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "music.apple.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 49,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "at",
+              "ct",
+              "ign-itscg",
+              "ign-itsct",
+              "itscg",
+              "itsct",
+              "mt",
+              "pt",
+              "uo"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "apps.apple.com",
+        "podcasts.apple.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 50,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "app_version",
+              "dlt",
+              "from",
+              "from_spmid",
+              "sc",
+              "share_id",
+              "share_token",
+              "sharefrom",
+              "spmid",
+              "timestamp",
+              "tn",
+              "uct2",
+              "unique_k",
+              "userid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "music.163.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 51,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "ADTAG",
+              "from",
+              "from_spmid",
+              "g_f",
+              "openinqqmusic",
+              "platform",
+              "share_id",
+              "share_token",
+              "sharefrom",
+              "spmid",
+              "timestamp",
+              "unique_k"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "y.qq.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 52,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "ascsubtag",
+              "camp",
+              "content-id",
+              "creative",
+              "creativeASIN",
+              "crid",
+              "dib",
+              "dib_tag",
+              "linkCode",
+              "linkId",
+              "pd_rd_r",
+              "pd_rd_w",
+              "pd_rd_wg",
+              "pf_rd_i",
+              "pf_rd_p",
+              "pf_rd_r",
+              "pf_rd_s",
+              "pf_rd_t",
+              "psc",
+              "qid",
+              "ref",
+              "sprefix",
+              "sr",
+              "tag",
+              "th"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "amazon.com",
+        "amazon.cn",
+        "amazon.co.uk",
+        "amazon.de",
+        "amazon.co.jp",
+        "amazon.ca",
+        "amazon.fr",
+        "amazon.it",
+        "amazon.es",
+        "amazon.com.au",
+        "amazon.in",
+        "amazon.com.br",
+        "amazon.com.mx",
+        "amazon.nl",
+        "amazon.se",
+        "amazon.pl",
+        "amazon.sg",
+        "amazon.ae",
+        "amazon.sa",
+        "amazon.com.tr"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 53,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "_from",
+              "_trkparms",
+              "_trksid",
+              "amdata",
+              "campid",
+              "customid",
+              "mkcid",
+              "mkevt",
+              "mkrid",
+              "siteid",
+              "toolid",
+              "ul_ref"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "ebay.com",
+        "ebay.co.uk",
+        "ebay.de",
+        "ebay.com.au",
+        "ebay.ca",
+        "ebay.fr",
+        "ebay.it",
+        "ebay.es",
+        "ebay.com.hk",
+        "ebay.com.sg"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 54,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "aff_fcid",
+              "aff_fsk",
+              "aff_platform",
+              "aff_rid",
+              "aff_short_key",
+              "aff_trace_key",
+              "scm",
+              "share_id",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_source",
+              "spm",
+              "terminal_id",
+              "timestamp"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "aliexpress.com",
+        "aliexpress.us",
+        "aliexpress.ru"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 55,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "share_id",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_source",
+              "smtt",
+              "sp_atk",
+              "timestamp"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "shopee.com",
+        "shopee.sg",
+        "shopee.com.my",
+        "shopee.co.id",
+        "shopee.ph",
+        "shopee.co.th",
+        "shopee.vn",
+        "shopee.tw",
+        "shopee.com.br",
+        "shopee.com.mx"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 56,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "scm",
+              "share_id",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_source",
+              "spm",
+              "timestamp"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "lazada.com",
+        "lazada.sg",
+        "lazada.com.my",
+        "lazada.co.id",
+        "lazada.com.ph",
+        "lazada.co.th",
+        "lazada.vn"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 57,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "_x_share_channel",
+              "_x_share_platform",
+              "_x_share_source",
+              "_x_share_time",
+              "_x_share_uid",
+              "refer_share_channel",
+              "refer_share_id",
+              "refer_share_source",
+              "refer_share_uid",
+              "share_id",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_source",
+              "share_uid",
+              "timestamp"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "temu.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 58,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "share_id",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_source",
+              "src_identifier",
+              "src_module",
+              "src_tab_page_id",
+              "timestamp"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "shein.com",
+        "shein.co.uk",
+        "shein.com.au",
+        "shein.de",
+        "shein.fr",
+        "shein.es",
+        "shein.it",
+        "shein.com.mx",
+        "shein.com.br"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 59,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "adid",
+              "athbdg",
+              "athcpid",
+              "athena",
+              "athmtid",
+              "athpgid",
+              "athznid",
+              "clickid",
+              "irgwc",
+              "sourceid",
+              "veh",
+              "wl0",
+              "wmlspartner"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "walmart.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 60,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "acampID",
+              "ar",
+              "intl",
+              "irclickid",
+              "irgwc",
+              "loc",
+              "mpid",
+              "ref"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "bestbuy.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 61,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "aid",
+              "label",
+              "ref",
+              "referrer",
+              "sid",
+              "source"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "booking.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 62,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "federated_search_id",
+              "previous_page",
+              "ref",
+              "source_impression_id"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "airbnb.com",
+        "airbnb.com.hk",
+        "airbnb.co.uk",
+        "airbnb.com.au",
+        "airbnb.ca",
+        "airbnb.fr",
+        "airbnb.de",
+        "airbnb.it",
+        "airbnb.es",
+        "airbnb.jp"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 63,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "allianceid",
+              "ouid",
+              "share_id",
+              "share_medium",
+              "share_plat",
+              "share_session_id",
+              "share_source",
+              "sid",
+              "timestamp",
+              "trip_sub1",
+              "trip_sub2",
+              "trip_sub3",
+              "trip_sub4",
+              "trip_sub5"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "trip.com",
+        "ctrip.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 64,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "curator_clanid",
+              "curator_listid",
+              "ref",
+              "snr"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "steampowered.com",
+        "steamcommunity.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 65,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "ref"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "github.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 66,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "open",
+              "publication_id",
+              "r",
+              "showWelcomeOnShare",
+              "triedRedirect"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "substack.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 67,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "ref",
+              "sk",
+              "source"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "medium.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 68,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "fe",
+              "ref",
+              "share"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "vimeo.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 69,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "ref",
+              "s",
+              "share"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "quora.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 70,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "ref",
+              "share_id",
+              "share_source",
+              "source"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "tumblr.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 71,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "ref_src",
+              "ref_url"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "bsky.app"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 72,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "event",
+              "ref",
+              "source"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "discord.com",
+        "discord.gg"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 73,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "clip",
+              "s",
+              "source",
+              "tctx",
+              "trackId",
+              "trkid"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "netflix.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 74,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "pvs",
+              "ref",
+              "source"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "notion.so",
+        "notion.site"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 75,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "fuid",
+              "ref",
+              "share_id",
+              "source"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "figma.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 76,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "bc",
+              "ref"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "producthunt.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 77,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "ref",
+              "rq",
+              "s",
+              "source"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "stackoverflow.com",
+        "stackexchange.com",
+        "superuser.com",
+        "serverfault.com",
+        "askubuntu.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 78,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "ref",
+              "source",
+              "wprov"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "wikipedia.org"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 79,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "cvid",
+              "ghc",
+              "lq",
+              "pc",
+              "pq",
+              "qs",
+              "sc",
+              "sk",
+              "sp"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "bing.com",
+        "cn.bing.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 80,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "_guc_consent_skip",
+              "fr",
+              "fr2",
+              "guccounter",
+              "guce_referrer",
+              "guce_referrer_sig",
+              "soc_src",
+              "soc_trk"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "yahoo.com"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 81,
+    "priority": 2,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "aqs",
+              "bih",
+              "biw",
+              "cad",
+              "cd",
+              "dpr",
+              "ei",
+              "gs_lcp",
+              "gs_lp",
+              "oq",
+              "sa",
+              "sclient",
+              "source",
+              "sourceid",
+              "srsltid",
+              "uact",
+              "usg",
+              "ved"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "google.com",
+        "google.com.hk",
+        "google.co.jp",
+        "google.co.uk",
+        "google.de",
+        "google.fr",
+        "google.com.au",
+        "google.ca",
+        "google.com.sg",
+        "google.com.tw"
+      ],
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  },
+  {
+    "id": 82,
+    "priority": 3,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "regexSubstitution": "\\1\\2"
+      }
+    },
+    "condition": {
+      "requestDomains": [
+        "amazon.com",
+        "amazon.cn",
+        "amazon.co.uk",
+        "amazon.de",
+        "amazon.co.jp",
+        "amazon.ca",
+        "amazon.fr",
+        "amazon.it",
+        "amazon.es",
+        "amazon.com.au",
+        "amazon.in",
+        "amazon.com.br",
+        "amazon.com.mx",
+        "amazon.nl",
+        "amazon.se",
+        "amazon.pl",
+        "amazon.sg",
+        "amazon.ae",
+        "amazon.sa",
+        "amazon.com.tr"
+      ],
+      "regexFilter": "^(https?://[^?#]+?)/ref=[^/?#]+((?:[/?#].*)?)$",
+      "resourceTypes": [
+        "main_frame"
+      ]
+    }
+  }
+]

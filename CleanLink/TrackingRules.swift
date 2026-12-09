@@ -72,6 +72,10 @@ struct PlatformRule: Identifiable {
     let keep: [String: ParamInfo]
     let removePrefixes: [(String, ParamInfo)]
 
+    private let removeLower: [String: ParamInfo]
+    private let keepLower: [String: ParamInfo]
+    private let removePrefixesLower: [(String, ParamInfo)]
+
     var id: String { name }
 
     init(
@@ -86,6 +90,15 @@ struct PlatformRule: Identifiable {
         self.remove = remove
         self.keep = keep
         self.removePrefixes = removePrefixes
+        self.removeLower = Dictionary(
+            remove.map { ($0.key.lowercased(), $0.value) },
+            uniquingKeysWith: { first, _ in first }
+        )
+        self.keepLower = Dictionary(
+            keep.map { ($0.key.lowercased(), $0.value) },
+            uniquingKeysWith: { first, _ in first }
+        )
+        self.removePrefixesLower = removePrefixes.map { ($0.0.lowercased(), $0.1) }
     }
 
     func matches(host: String) -> Bool {
@@ -94,12 +107,60 @@ struct PlatformRule: Identifiable {
             lower == suffix || lower.hasSuffix("." + suffix)
         }
     }
+
+    func keepInfo(for name: String, lowercased: String) -> ParamInfo? {
+        keep[name] ?? keepLower[lowercased]
+    }
+
+    func removeInfo(for name: String, lowercased: String) -> ParamInfo? {
+        if let exact = remove[name] { return exact }
+        if let ci = removeLower[lowercased] { return ci }
+        if let prefix = removePrefixes.first(where: { name.hasPrefix($0.0) }) {
+            return prefix.1
+        }
+        if let prefix = removePrefixesLower.first(where: { lowercased.hasPrefix($0.0) }) {
+            return prefix.1
+        }
+        return nil
+    }
 }
 
 enum TrackingRules {
     static func platform(for host: String) -> PlatformRule? {
-        platforms.first { $0.matches(host: host) }
+        var candidate = host.lowercased()
+        while candidate.hasSuffix(".") {
+            candidate.removeLast()
+        }
+        guard !candidate.isEmpty else { return nil }
+
+        if let exact = suffixIndex[candidate] {
+            return exact
+        }
+        var searchStart = candidate.startIndex
+        while let dotIndex = candidate[searchStart...].firstIndex(of: ".") {
+            let nextIndex = candidate.index(after: dotIndex)
+            guard nextIndex < candidate.endIndex else { break }
+            let suffix = String(candidate[nextIndex...])
+            if let matched = suffixIndex[suffix] {
+                return matched
+            }
+            searchStart = nextIndex
+        }
+        return nil
     }
+
+    private static let suffixIndex: [String: PlatformRule] = {
+        var index: [String: PlatformRule] = [:]
+        for rule in platforms {
+            for suffix in rule.suffixes {
+                let key = suffix.lowercased()
+                if index[key] == nil {
+                    index[key] = rule
+                }
+            }
+        }
+        return index
+    }()
 
     static let platforms: [PlatformRule] = [
         bilibili,
@@ -114,11 +175,26 @@ enum TrackingRules {
         hupu,
         smzdm,
         taobao,
+        goofish,
         jd,
         pinduoduo,
         meituan,
         dianping,
         wechat,
+        tencentVideo,
+        iqiyi,
+        youku,
+        xiaoyuzhou,
+        ximalaya,
+        jike,
+        juejin,
+        csdn,
+        sspai,
+        kugouMusic,
+        amap,
+        dewu,
+        feishu,
+        youtubeMusic,
         youtube,
         x,
         instagram,
@@ -134,6 +210,7 @@ enum TrackingRules {
         soundcloud,
         spotify,
         appleMusic,
+        appleAppStore,
         netease,
         qqMusic,
         amazon,
@@ -143,15 +220,28 @@ enum TrackingRules {
         lazada,
         temu,
         shein,
+        walmart,
+        bestBuy,
         booking,
         airbnb,
         trip,
         steam,
+        github,
+        substack,
         medium,
         vimeo,
         quora,
         tumblr,
         bluesky,
+        discord,
+        netflix,
+        notion,
+        figma,
+        productHunt,
+        stackExchange,
+        wikipedia,
+        bingSearch,
+        yahoo,
         google
     ]
 
@@ -193,7 +283,10 @@ enum TrackingRules {
             "hotrank": info(.source, "热门排名", "热门榜单位置。"),
             "tab": info(.source, "标签页", "来源标签页。"),
             "broadcast_type": info(.source, "播放类型", "播放类型。"),
-            "csource": info(.source, "来源", "来源标识。")
+            "csource": info(.source, "来源", "来源标识。"),
+            "bbid": info(.device, "设备 ID", "B 站浏览器设备标识。"),
+            "vt": info(.session, "访问令牌", "B 站内部访问标记。"),
+            "ts": info(.time, "分享时间", "分享发生的时间戳。")
         ],
         keep: [
             "p": info(.other, "分P", "视频分P序号，保留。"),
@@ -231,7 +324,15 @@ enum TrackingRules {
             "timestamp": info(.time, "分享时间", "分享发生的 Unix 时间戳。"),
             "unique_k": info(.other, "分享标识", "这次分享的短标识。"),
             "from_spmid": info(.referrer, "推荐链路", "你从哪个推荐入口点进笔记。"),
-            "spmid": info(.referrer, "页面链路", "当前页面在 App 里的位置。")
+            "spmid": info(.referrer, "页面链路", "当前页面在 App 里的位置。"),
+            "ignoreEngage": info(.source, "交互标记", "小红书分享交互标记。"),
+            "shareRedId": info(.account, "小红书号", "分享者的小红书账号标识。"),
+            "xhs_g_s": info(.source, "分享来源", "小红书分享来源标识。"),
+            "wechatWid": info(.session, "微信分享 ID", "从微信分享时的会话标识。"),
+            "wechatOrigin": info(.source, "微信来源", "微信分享来源标记。"),
+            "channel_type": info(.source, "渠道类型", "分享渠道类型。"),
+            "note_flow_source": info(.referrer, "推荐链路", "笔记推荐流来源。"),
+            "pc_source": info(.source, "PC 来源", "桌面端访问来源。")
         ],
         keep: [
             "xsec_token": info(.token, "访问令牌", "小红书用来校验分享权限；移除后可能打不开笔记。"),
@@ -281,7 +382,11 @@ enum TrackingRules {
             "sender_device": info(.source, "发送设备", "分享时使用的设备。"),
             "share_app_id": info(.source, "分享 App", "分享来源 App。"),
             "share_link_id": info(.session, "分享链接 ID", "分享链接标识。"),
-            "share_item_id": info(.other, "分享内容 ID", "分享内容标识。")
+            "share_item_id": info(.other, "分享内容 ID", "分享内容标识。"),
+            "ug_btm": info(.referrer, "页面链路", "抖音页面位置埋点。"),
+            "share_copy_type": info(.source, "分享方式", "复制分享链接的方式。"),
+            "share_channel": info(.source, "分享渠道", "分享出去的渠道。"),
+            "from_ssr": info(.source, "渲染来源", "服务端渲染来源标记。")
         ],
         keep: [
             "modal_id": info(.other, "视频 ID", "打开指定视频，保留。"),
@@ -336,7 +441,11 @@ enum TrackingRules {
             "si": info(.session, "分享令牌", "YouTube 分享追踪令牌，用来归因这次分享。"),
             "feature": info(.source, "来源", "分享或推荐来源标记。"),
             "pp": info(.other, "分享参数", "分享时附带的编码参数。"),
-            "ab_channel": info(.source, "频道来源", "分享链接里的频道标记。")
+            "ab_channel": info(.source, "频道来源", "分享链接里的频道标记。"),
+            "kw": info(.source, "来源标记", "YouTube 来源标记。"),
+            "app": info(.source, "应用类型", "打开链接时的应用类型。"),
+            "embeds_referring_euri": info(.referrer, "嵌入来源", "嵌入式播放器的来源页面。"),
+            "source_ve_path": info(.referrer, "界面位置", "YouTube 页面点击位置编码。")
         ],
         keep: [
             "v": info(.other, "视频 ID", "定位视频，保留。"),
@@ -365,7 +474,9 @@ enum TrackingRules {
             "ref_src": info(.source, "来源", "引荐来源。"),
             "ref_url": info(.referrer, "引荐链接", "引荐页面地址。"),
             "twclid": info(.ad, "广告点击 ID", "X 广告点击标识。"),
-            "cn": info(.source, "渠道", "渠道标记。")
+            "cn": info(.source, "渠道", "渠道标记。"),
+            "mx": info(.source, "分享标记", "X 分享元数据标记。"),
+            "src": info(.source, "来源", "X 搜索或分享来源。")
         ],
         keep: [
             "lang": info(.other, "语言", "界面语言，保留。")
@@ -414,7 +525,11 @@ enum TrackingRules {
             "titleType": info(.source, "标题类型", "来源标题类型。"),
             "share_sign": info(.other, "分享签名", "分享参数签名。"),
             "share_version": info(.source, "分享版本", "分享参数版本。"),
-            "is_copy_url": info(.source, "复制链接", "是否通过复制链接分享。")
+            "is_copy_url": info(.source, "复制链接", "是否通过复制链接分享。"),
+            "ug_btm": info(.referrer, "页面链路", "TikTok 页面位置埋点。"),
+            "share_copy_type": info(.source, "分享方式", "复制分享链接的方式。"),
+            "share_channel": info(.source, "分享渠道", "分享出去的渠道。"),
+            "from_ssr": info(.source, "渲染来源", "服务端渲染来源标记。")
         ],
         keep: [
             "lang": info(.other, "语言", "界面语言，保留。"),
@@ -443,7 +558,15 @@ enum TrackingRules {
             "shareuniqueid": info(.session, "分享 ID", "分享唯一标识。"),
             "ttid": info(.source, "来源", "来源标识。"),
             "un": info(.account, "用户名", "分享者用户名。"),
-            "sourceType": info(.source, "来源类型", "来源类型。")
+            "sourceType": info(.source, "来源类型", "来源类型。"),
+            "ut_sk": info(.device, "设备与会话", "阿里系分享追踪标识，含设备与渠道信息。"),
+            "shareUniqueId": info(.session, "分享 ID", "这次分享的唯一标识。"),
+            "share_crt_v": info(.source, "分享版本", "淘宝分享参数版本。"),
+            "un_site": info(.source, "站点来源", "分享站点来源。"),
+            "sp_abtk": info(.other, "实验参数", "淘宝 A/B 实验标记。"),
+            "tbSocialPopKey": info(.session, "分享弹窗 ID", "淘宝社交分享弹窗标识。"),
+            "app": info(.source, "来源应用", "分享来源应用。"),
+            "sm": info(.source, "分享签名", "淘宝分享来源标记。")
         ],
         keep: [
             "id": info(.other, "商品 ID", "定位商品，保留。"),
@@ -478,7 +601,12 @@ enum TrackingRules {
             "realreporttime": info(.time, "上报时间", "上报时间戳。"),
             "poc_token": info(.session, "访问令牌", "访问令牌。"),
             "from": info(.source, "来源", "分享来源。"),
-            "isappinstalled": info(.source, "安装状态", "是否安装了微信。")
+            "isappinstalled": info(.source, "安装状态", "是否安装了微信。"),
+            "mpshare": info(.source, "分享标记", "公众号文章分享标记。"),
+            "srcid": info(.referrer, "来源 ID", "文章来源路径标识。"),
+            "sharer_shareinfo": info(.session, "分享者信息", "微信记录的分享链路与归因载荷。"),
+            "sharer_shareinfo_first": info(.session, "首次分享信息", "首次转发的分享归因载荷。"),
+            "sharer_sharetime": info(.time, "分享时间", "分享发生的时间戳。")
         ],
         keep: [
             "__biz": info(.other, "公众号 ID", "定位公众号，保留。"),
@@ -523,7 +651,11 @@ enum TrackingRules {
             "timestamp": info(.time, "分享时间", "分享发生的 Unix 时间戳。"),
             "unique_k": info(.other, "分享标识", "这次分享的短标识。"),
             "from_spmid": info(.referrer, "推荐链路", "你从哪个推荐入口点进歌曲。"),
-            "spmid": info(.referrer, "页面链路", "当前页面在 App 里的位置。")
+            "spmid": info(.referrer, "页面链路", "当前页面在 App 里的位置。"),
+            "uct2": info(.session, "分享会话", "网易云分享会话令牌。"),
+            "dlt": info(.source, "下载来源", "网易云下载来源标记。"),
+            "sc": info(.source, "分享渠道", "网易云分享渠道。"),
+            "tn": info(.source, "来源标记", "网易云来源标记。")
         ],
         keep: [
             "id": info(.other, "歌曲 ID", "定位歌曲，保留。"),
@@ -545,7 +677,10 @@ enum TrackingRules {
             "timestamp": info(.time, "分享时间", "分享发生的 Unix 时间戳。"),
             "unique_k": info(.other, "分享标识", "这次分享的短标识。"),
             "from_spmid": info(.referrer, "推荐链路", "你从哪个推荐入口点进歌曲。"),
-            "spmid": info(.referrer, "页面链路", "当前页面在 App 里的位置。")
+            "spmid": info(.referrer, "页面链路", "当前页面在 App 里的位置。"),
+            "openinqqmusic": info(.source, "唤起标记", "唤起 QQ 音乐客户端标记。"),
+            "g_f": info(.source, "渠道来源", "QQ 音乐分享渠道标记。"),
+            "platform": info(.source, "分享平台", "分享时使用的平台。")
         ],
         keep: [
             "songid": info(.other, "歌曲 ID", "定位歌曲，保留。"),
@@ -646,19 +781,17 @@ enum TrackingRules {
 
     // MARK: - 通用规则
 
-    static var shareMetadata: [String: ParamInfo] {
-        [
-            "share_source": info(.source, "分享来源", "分享来源。"),
-            "share_medium": info(.source, "分享设备", "分享时使用的设备类型。"),
-            "share_plat": info(.source, "分享平台", "分享时使用的平台。"),
-            "share_session_id": info(.session, "分享会话", "这次分享生成的唯一 ID。"),
-            "share_tag": info(.source, "分享标记", "平台给这次分享打的标记。"),
-            "timestamp": info(.time, "分享时间", "分享发生的 Unix 时间戳。"),
-            "unique_k": info(.other, "分享标识", "这次分享的短标识。"),
-            "from_spmid": info(.referrer, "推荐链路", "你从哪个推荐入口点进来。"),
-            "spmid": info(.referrer, "页面链路", "当前页面在 App 里的位置。")
-        ]
-    }
+    static let shareMetadata: [String: ParamInfo] = [
+        "share_source": info(.source, "分享来源", "分享来源。"),
+        "share_medium": info(.source, "分享设备", "分享时使用的设备类型。"),
+        "share_plat": info(.source, "分享平台", "分享时使用的平台。"),
+        "share_session_id": info(.session, "分享会话", "这次分享生成的唯一 ID。"),
+        "share_tag": info(.source, "分享标记", "平台给这次分享打的标记。"),
+        "timestamp": info(.time, "分享时间", "分享发生的 Unix 时间戳。"),
+        "unique_k": info(.other, "分享标识", "这次分享的短标识。"),
+        "from_spmid": info(.referrer, "推荐链路", "你从哪个推荐入口点进来。"),
+        "spmid": info(.referrer, "页面链路", "当前页面在 App 里的位置。")
+    ]
 
     static let globalPrefixes: [(String, ParamInfo)] = [
         ("utm_", info(.ad, "UTM 渠道参数", "UTM 参数，标记这次访问来自哪个渠道、活动或内容。")),
@@ -669,6 +802,8 @@ enum TrackingRules {
         ("vero_", info(.ad, "Vero 访客 ID", "Vero 邮件营销访客标识。")),
         ("trk_", info(.ad, "渠道追踪参数", "营销渠道追踪参数。"))
     ]
+
+    static let globalPrefixesLower: [(String, ParamInfo)] = globalPrefixes.map { ($0.0.lowercased(), $0.1) }
 
     static let globalRemove: [String: ParamInfo] = [
         "gclid": ad("广告点击 ID"),
@@ -718,6 +853,23 @@ enum TrackingRules {
         "sc_geo": ad("活动参数"),
         "sc_country": ad("活动参数")
     ]
+
+    static let globalRemoveLower: [String: ParamInfo] = Dictionary(
+        globalRemove.map { ($0.key.lowercased(), $0.value) },
+        uniquingKeysWith: { first, _ in first }
+    )
+
+    static func globalRemoveInfo(for name: String, lowercased: String) -> ParamInfo? {
+        if let exact = globalRemove[name] { return exact }
+        if let ci = globalRemoveLower[lowercased] { return ci }
+        if let prefix = globalPrefixes.first(where: { name.hasPrefix($0.0) }) {
+            return prefix.1
+        }
+        if let prefix = globalPrefixesLower.first(where: { lowercased.hasPrefix($0.0) }) {
+            return prefix.1
+        }
+        return nil
+    }
 
     static func info(_ kind: RevealKind, _ title: String, _ detail: String) -> ParamInfo {
         ParamInfo(kind: kind, title: title, detail: detail)

@@ -1,0 +1,60 @@
+name: New Platform Rule / 新增平台规则
+description: Request tracking parameter cleaning rules for a platform or redirect wrapper / 提交新平台或外链跳转脱壳规则建议
+title: "[Rule] "
+labels:
+  - enhancement
+  - rules
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve Clean Link's rule coverage! Please avoid sharing private tokens or personal account URLs—replace sensitive values with dummy placeholders if needed.
+
+        感谢帮助完善净链规则库！为保护您的隐私，提交样例链接前请将真实账号标识或私密 Token 替换为占位符。
+
+  - type: input
+    id: platform_name
+    attributes:
+      label: Platform Name / 平台名称
+      description: Name and primary domain(s) of the platform / 平台名称及主要域名
+      placeholder: e.g. Bilibili (bilibili.com / b23.tv)
+    validations:
+      required: true
+
+  - type: textarea
+    id: sample_url
+    attributes:
+      label: Sample Share URL / 样例分享链接
+      description: Paste a complete raw share link or share text / 粘贴完整的原始分享链接或分享文案
+      placeholder: https://example.com/item/123?id=123&spm_id_from=333.1007&share_source=copy_web
+    validations:
+      required: true
+
+  - type: textarea
+    id: params_breakdown
+    attributes:
+      label: Tracking Params vs Functional Params / 追踪参数与功能参数区分
+      description: List which query parameters (or path/hash segments) are trackers vs. required for the link to work / 请说明哪些参数属于追踪参数（应移除），哪些属于功能参数（必须保留）
+      placeholder: |
+        Tracking (remove) / 追踪参数（移除）：spm_id_from, share_source, vd_source
+        Functional (keep) / 功能参数（保留）：id, p, t
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_url
+    attributes:
+      label: Expected Clean URL / 期望净化结果
+      description: What the cleaned link should look like / 期望清理后的完整链接
+      placeholder: https://example.com/item/123?id=123
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Additional Notes / 补充说明
+      description: Optional notes (e.g. redirect wrapper behavior, SPA hash route, or verification steps) / 可选补充（如外链跳转包装、SPA 哈希路由或验证说明）
+      placeholder: Any extra context...
+    validations:
+      required: false

@@ -1,0 +1,103 @@
+{
+  "identifier": "D4E8B1A3",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "6770000006",
+      "localizations": [
+        {
+          "description": "一次性买断 Clean Link Pro 全部功能",
+          "displayName": "Clean Link Pro 终身买断",
+          "locale": "zh_Hans"
+        },
+        {
+          "description": "Unlock all Clean Link Pro features forever",
+          "displayName": "Clean Link Pro Lifetime",
+          "locale": "en"
+        }
+      ],
+      "productID": "com.zhuziming.cleanlink.pro.lifetime",
+      "referenceName": "Pro Lifetime",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "6770000008",
+      "localizations": [
+        {
+          "description": "下载后 24 小时内限时 $1.99 永久买断 Clean Link Pro 全部功能",
+          "displayName": "Clean Link Pro 终身买断（24h 限时特惠）",
+          "locale": "zh_Hans"
+        },
+        {
+          "description": "Limited 24-hour welcome offer to unlock all Clean Link Pro features forever",
+          "displayName": "Clean Link Pro Lifetime (24h Welcome Offer)",
+          "locale": "en"
+        }
+      ],
+      "productID": "com.zhuziming.cleanlink.pro.lifetime.welcome",
+      "referenceName": "Pro Lifetime Welcome 24h",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "6770000000",
+    "_locale": "zh_Hans",
+    "_storefront": "USA",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [
+    {
+      "id": "21900001",
+      "localizations": [
+        {
+          "description": "解锁全部专业图标、无限自定义规则与本地统计",
+          "displayName": "Clean Link Pro",
+          "locale": "zh_Hans"
+        },
+        {
+          "description": "Unlock all Pro app icons, unlimited custom rules, and local stats",
+          "displayName": "Clean Link Pro",
+          "locale": "en"
+        }
+      ],
+      "name": "CleanLink Pro",
+      "subscriptions": [
+        {
+          "adHocOffers": [],
+          "codeOffers": [],
+          "displayPrice": "0.99",
+          "familyShareable": false,
+          "groupNumber": 1,
+          "internalID": "6770000007",
+          "introductoryOffer": null,
+          "localizations": [
+            {
+              "description": "按年订阅 Clean Link Pro 全部功能",
+              "displayName": "Clean Link Pro 年度订阅",
+              "locale": "zh_Hans"
+            },
+            {
+              "description": "Annual subscription for all Clean Link Pro features",
+              "displayName": "Clean Link Pro Yearly",
+              "locale": "en"
+            }
+          ],
+          "productID": "com.zhuziming.cleanlink.pro.yearly",
+          "recurringSubscriptionPeriod": "P1Y",
+          "referenceName": "Pro Yearly",
+          "subscriptionGroupID": "21900001",
+          "type": "RecurringSubscription",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

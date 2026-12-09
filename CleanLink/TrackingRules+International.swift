@@ -554,4 +554,310 @@ extension TrackingRules {
             "rkey": info(.other, "帖子 ID", "定位帖子，保留。")
         ]
     )
+
+    // MARK: - Apple App Store
+
+    static let appleAppStore = PlatformRule(
+        name: "Apple App Store",
+        suffixes: ["apps.apple.com", "podcasts.apple.com"],
+        remove: [
+            "pt": info(.ad, "推广方 ID", "Apple 推广方标识。"),
+            "ct": info(.ad, "活动标识", "Apple 广告活动标识。"),
+            "mt": info(.source, "媒体类型", "Apple 来源类型参数。"),
+            "itscg": info(.ad, "广告来源", "Apple 广告来源标识。"),
+            "itsct": info(.ad, "广告内容", "Apple 广告内容标识。"),
+            "ign-itscg": info(.ad, "广告来源", "Apple 广告来源标识。"),
+            "ign-itsct": info(.ad, "广告内容", "Apple 广告内容标识。"),
+            "at": info(.ad, "广告令牌", "Apple 广告令牌。"),
+            "uo": info(.source, "来源", "Apple 来源标识。")
+        ],
+        keep: [
+            "id": info(.other, "应用 ID", "定位应用或播客，保留。"),
+            "l": info(.other, "语言", "界面语言，保留。"),
+            "i": info(.other, "单集 ID", "定位单集，保留。"),
+            "platform": info(.other, "平台", "展示平台，保留。")
+        ]
+    )
+
+    // MARK: - GitHub
+
+    static let github = PlatformRule(
+        name: "GitHub",
+        suffixes: ["github.com"],
+        remove: [
+            "ref": info(.source, "来源", "GitHub 推荐或来源标记。")
+        ],
+        keep: [
+            "tab": info(.other, "标签页", "页面标签，保留。"),
+            "q": info(.other, "搜索词", "搜索词，保留。"),
+            "page": info(.other, "页码", "分页页码，保留。"),
+            "l": info(.other, "语言", "语言筛选，保留。"),
+            "type": info(.other, "类型", "筛选类型，保留。"),
+            "s": info(.other, "排序", "排序方式，保留。"),
+            "o": info(.other, "顺序", "排序顺序，保留。"),
+            "diff": info(.other, "对比模式", "代码对比视图，保留。"),
+            "w": info(.other, "空白字符", "空白字符差异显示，保留。")
+        ]
+    )
+
+    // MARK: - Substack
+
+    static let substack = PlatformRule(
+        name: "Substack",
+        suffixes: ["substack.com"],
+        remove: [
+            "r": info(.referrer, "推荐人 ID", "Substack 推荐或分享来源标记。"),
+            "triedRedirect": info(.source, "跳转标记", "Substack 跳转标记。"),
+            "showWelcomeOnShare": info(.source, "分享弹窗", "分享欢迎页标记。"),
+            "open": info(.source, "打开方式", "Substack 打开方式参数。"),
+            "publication_id": info(.source, "专栏来源", "Substack 专栏来源标识。")
+        ],
+        keep: [
+            "post_id": info(.other, "文章 ID", "定位文章，保留。")
+        ]
+    )
+
+    // MARK: - Discord
+
+    static let discord = PlatformRule(
+        name: "Discord",
+        suffixes: ["discord.com", "discord.gg"],
+        remove: [
+            "event": info(.source, "来源事件", "Discord 链接来源事件。"),
+            "ref": info(.source, "来源", "来源标记。"),
+            "source": info(.source, "来源", "来源标记。")
+        ],
+        keep: [
+            "invite": info(.token, "邀请码", "邀请参数，保留。")
+        ]
+    )
+
+    // MARK: - Netflix
+
+    static let netflix = PlatformRule(
+        name: "Netflix",
+        suffixes: ["netflix.com"],
+        remove: [
+            "trackId": info(.referrer, "推荐链路", "Netflix 推荐位追踪标识。"),
+            "tctx": info(.session, "推荐上下文", "Netflix 推荐上下文追踪参数。"),
+            "trkid": info(.referrer, "推荐链路", "Netflix 推荐位追踪标识。"),
+            "s": info(.source, "来源", "分享来源。"),
+            "source": info(.source, "来源", "分享来源。"),
+            "clip": info(.source, "片段来源", "分享片段标识。")
+        ],
+        keep: [
+            "jbv": info(.other, "剧集 ID", "定位影片或剧集，保留。"),
+            "q": info(.other, "搜索词", "搜索词，保留。"),
+            "t": info(.other, "播放位置", "播放位置，保留。")
+        ]
+    )
+
+    // MARK: - Notion
+
+    static let notion = PlatformRule(
+        name: "Notion",
+        suffixes: ["notion.so", "notion.site"],
+        remove: [
+            "pvs": info(.source, "页面来源", "Notion 页面查看来源参数。"),
+            "source": info(.source, "来源", "分享来源。"),
+            "ref": info(.source, "来源", "来源标记。")
+        ],
+        keep: [
+            "v": info(.other, "视图", "数据库视图，保留。"),
+            "p": info(.other, "页面 ID", "定位侧边预览页面，保留。"),
+            "pm": info(.other, "打开方式", "页面打开方式，保留。")
+        ]
+    )
+
+    // MARK: - Figma
+
+    static let figma = PlatformRule(
+        name: "Figma",
+        suffixes: ["figma.com"],
+        remove: [
+            "share_id": info(.session, "分享 ID", "这次分享的标识。"),
+            "source": info(.source, "来源", "分享来源。"),
+            "ref": info(.source, "来源", "来源标记。"),
+            "fuid": info(.account, "用户 ID", "分享者的 Figma 用户 ID。")
+        ],
+        keep: [
+            "t": info(.token, "访问令牌", "Figma 文件访问或版本令牌，保留。"),
+            "node-id": info(.other, "节点 ID", "定位画布节点，保留。"),
+            "page-id": info(.other, "页面 ID", "定位页面，保留。"),
+            "mode": info(.other, "模式", "视图模式，保留。"),
+            "scaling": info(.other, "缩放", "原型缩放方式，保留。"),
+            "starting-point-node-id": info(.other, "起点节点", "原型起点节点，保留。")
+        ]
+    )
+
+    // MARK: - YouTube Music
+
+    static let youtubeMusic = PlatformRule(
+        name: "YouTube Music",
+        suffixes: ["music.youtube.com"],
+        remove: [
+            "si": info(.session, "分享令牌", "YouTube Music 分享追踪令牌。"),
+            "feature": info(.source, "来源", "分享或推荐来源标记。"),
+            "pp": info(.other, "分享参数", "分享时附带的编码参数。"),
+            "kw": info(.source, "来源标记", "YouTube 来源标记。"),
+            "app": info(.source, "应用类型", "打开链接时的应用类型。")
+        ],
+        keep: [
+            "v": info(.other, "歌曲 ID", "定位歌曲或视频，保留。"),
+            "list": info(.other, "播放列表", "播放列表 ID，保留。"),
+            "index": info(.other, "列表序号", "播放列表中的序号，保留。"),
+            "t": info(.other, "播放位置", "播放位置，保留。"),
+            "hl": info(.other, "界面语言", "界面语言，保留。")
+        ]
+    )
+
+    // MARK: - Bing Search
+
+    static let bingSearch = PlatformRule(
+        name: "Bing Search",
+        suffixes: ["bing.com", "cn.bing.com"],
+        remove: [
+            "cvid": info(.session, "会话 ID", "Bing 搜索会话标识。"),
+            "qs": info(.source, "查询来源", "Bing 搜索建议来源参数。"),
+            "pq": info(.source, "原始查询", "输入法或历史查询前缀。"),
+            "sc": info(.source, "建议计数", "搜索建议内部参数。"),
+            "sp": info(.source, "建议位置", "搜索建议选中位置。"),
+            "ghc": info(.source, "来源", "Bing 搜索内部标记。"),
+            "lq": info(.source, "历史查询", "上次搜索词。"),
+            "sk": info(.source, "搜索键", "Bing 搜索内部参数。"),
+            "pc": info(.source, "合作伙伴代码", "Bing 搜索入口渠道代码。")
+        ],
+        keep: [
+            "q": info(.other, "搜索词", "搜索词，保留。"),
+            "first": info(.other, "结果页码", "分页起始位置，保留。"),
+            "FORM": info(.other, "搜索类型", "Bing 搜索类型标记，保留。"),
+            "setlang": info(.other, "语言", "界面语言，保留。")
+        ]
+    )
+
+    // MARK: - Yahoo
+
+    static let yahoo = PlatformRule(
+        name: "Yahoo",
+        suffixes: ["yahoo.com"],
+        remove: [
+            "guccounter": info(.session, "跳转计数", "Yahoo 跳转追踪计数器。"),
+            "guce_referrer": info(.referrer, "引荐来源", "Yahoo 引荐来源页面。"),
+            "guce_referrer_sig": info(.session, "引荐签名", "Yahoo 引荐来源签名。"),
+            "fr": info(.source, "来源", "Yahoo 搜索来源标记。"),
+            "fr2": info(.source, "来源", "Yahoo 搜索来源标记。"),
+            "_guc_consent_skip": info(.source, "同意标记", "Yahoo 跳转标记。"),
+            "soc_src": info(.source, "分享来源", "社交分享来源。"),
+            "soc_trk": info(.source, "分享渠道", "社交分享渠道。")
+        ],
+        keep: [
+            "p": info(.other, "搜索词", "搜索词，保留。"),
+            "b": info(.other, "结果页码", "分页起始位置，保留。")
+        ]
+    )
+
+    // MARK: - Walmart
+
+    static let walmart = PlatformRule(
+        name: "Walmart",
+        suffixes: ["walmart.com"],
+        remove: [
+            "athbdg": info(.ad, "推广标签", "Walmart 徽章推广参数。"),
+            "athcpid": info(.ad, "推广位 ID", "Walmart 推广位置标识。"),
+            "athpgid": info(.referrer, "页面 ID", "Walmart 页面标识。"),
+            "athznid": info(.referrer, "区域 ID", "Walmart 页面区域标识。"),
+            "athmtid": info(.ad, "模块 ID", "Walmart 推荐模块标识。"),
+            "athena": info(.session, "推荐参数", "Walmart 推荐追踪开关。"),
+            "clickid": info(.ad, "广告点击 ID", "Walmart 联盟点击标识。"),
+            "irgwc": info(.ad, "联盟参数", "Impact 联盟推广标记。"),
+            "sourceid": info(.source, "来源", "来源标识。"),
+            "veh": info(.source, "渠道", "渠道标识。"),
+            "wmlspartner": info(.ad, "合作伙伴", "Walmart 联盟合作伙伴。"),
+            "adid": info(.ad, "广告 ID", "广告标识。"),
+            "wl0": info(.ad, "广告参数", "广告追踪参数。")
+        ],
+        keep: [
+            "q": info(.other, "搜索词", "搜索词，保留。"),
+            "page": info(.other, "页码", "分页页码，保留。"),
+            "sort": info(.other, "排序", "排序方式，保留。"),
+            "selected": info(.other, "选中规格", "选中规格，保留。")
+        ]
+    )
+
+    // MARK: - Best Buy
+
+    static let bestBuy = PlatformRule(
+        name: "Best Buy",
+        suffixes: ["bestbuy.com"],
+        remove: [
+            "ref": info(.source, "来源", "来源标记。"),
+            "loc": info(.source, "位置", "页面来源位置。"),
+            "acampID": info(.ad, "活动 ID", "广告活动标识。"),
+            "irclickid": info(.ad, "广告点击 ID", "联盟点击标识。"),
+            "irgwc": info(.ad, "联盟参数", "联盟推广标记。"),
+            "mpid": info(.ad, "媒体伙伴 ID", "联盟媒体伙伴标识。"),
+            "ar": info(.source, "来源", "来源标记。"),
+            "intl": info(.source, "地区跳转", "国际站点跳转参数。")
+        ],
+        keep: [
+            "skuId": info(.other, "商品 ID", "定位商品，保留。"),
+            "st": info(.other, "搜索词", "搜索词，保留。"),
+            "cp": info(.other, "页码", "分页页码，保留。")
+        ]
+    )
+
+    // MARK: - Product Hunt
+
+    static let productHunt = PlatformRule(
+        name: "Product Hunt",
+        suffixes: ["producthunt.com"],
+        remove: [
+            "ref": info(.source, "来源", "Product Hunt 来源标记。"),
+            "bc": info(.source, "来源", "来源标记。")
+        ],
+        keep: [
+            "q": info(.other, "搜索词", "搜索词，保留。"),
+            "comment": info(.other, "评论 ID", "定位评论，保留。")
+        ]
+    )
+
+    // MARK: - Stack Exchange
+
+    static let stackExchange = PlatformRule(
+        name: "Stack Exchange",
+        suffixes: ["stackoverflow.com", "stackexchange.com", "superuser.com", "serverfault.com", "askubuntu.com"],
+        remove: [
+            "rq": info(.referrer, "关联推荐", "从相关问题跳转过来的标记。"),
+            "s": info(.source, "来源", "分享或搜索来源标记。"),
+            "source": info(.source, "来源", "来源标记。"),
+            "ref": info(.source, "来源", "来源标记。")
+        ],
+        keep: [
+            "q": info(.other, "搜索词", "搜索词，保留。"),
+            "tab": info(.other, "标签页", "页面标签，保留。"),
+            "page": info(.other, "页码", "分页页码，保留。"),
+            "sort": info(.other, "排序", "排序方式，保留。"),
+            "answertab": info(.other, "排序", "回答排序方式，保留。"),
+            "noredirect": info(.other, "不跳转", "保留原问题页面，保留。")
+        ]
+    )
+
+    // MARK: - Wikipedia
+
+    static let wikipedia = PlatformRule(
+        name: "Wikipedia",
+        suffixes: ["wikipedia.org"],
+        remove: [
+            "wprov": info(.source, "来源", "Wikipedia 来源与搜索入口标记。"),
+            "ref": info(.source, "来源", "来源标记。"),
+            "source": info(.source, "来源", "来源标记。")
+        ],
+        keep: [
+            "search": info(.other, "搜索词", "搜索词，保留。"),
+            "title": info(.other, "条目", "定位条目，保留。"),
+            "oldid": info(.other, "版本 ID", "定位历史版本，保留。"),
+            "diff": info(.other, "对比版本", "版本对比参数，保留。"),
+            "uselang": info(.other, "语言", "界面语言，保留。")
+        ]
+    )
 }
